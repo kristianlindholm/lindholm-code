@@ -42,38 +42,49 @@ MANY SMALL FILES > FEW LARGE FILES:
 
 ## Authored governance documents
 
-The limits above govern code, and the same ones apply here: 200-400 lines typical, 800 max. One
-addition, because a document can be inside its size limit and still be unusable.
-
-The cost of leaving documents unbounded has been measured once, and once is enough to cite: a
-project `CLAUDE.md` reached 110,868 bytes from 3,835, across 80 commits of which 79 made it
-larger and one made it smaller by 21 bytes.
+The limits above govern code, and the same ones apply here: 200-400 lines typical, 800 max.
+Every line in a file loaded into every session is paid for in every session.
 
 **A file loaded into every session is an index, not a container.** `CLAUDE.md` holds what binds
 *every* change, plus one line per topic pointing at the file that holds the rest. Detail lives in
 `docs/rules/<practice>.md`, `docs/architecture/<subsystem>.md`, and `docs/adr/`, consulted when
-the work touches them. This mirrors how `~/.claude/CLAUDE.md` indexes `~/.claude/rules/`:
-**consult the relevant file rather than reproducing its content.**
+the work touches them. **Consult the relevant file rather than reproducing its content.**
 
-**Bound the entry, not only the file.** A 20,000-byte rule is a problem wherever it is filed, and
-splitting files does not touch it. A rule states what to do; the argument for it lives in the ADR
-that decided it.
+### How a rule is written
 
-The bound is **40 lines per entry** — a trigger to look, like the 800-line file cap, not a hard
-ceiling. Past it, check whether what has accumulated is the rule or the argument for the rule. If
-it is the argument, it belongs in an ADR and the rule should point at it.
+**A rule is an instruction for future work.** It says what to do, or not do, from now on, in
+terms that apply to any task in the project. It is not an account of what went wrong once. The
+finding that prompted it, and the argument for it, go in the ADR or the review log.
 
-**Three things that are not rules and do not belong in one:**
-- *Its own revision history* — "raised from 800, to 1400 on …, to 1500 on …". The rule states what
-  is true now; the ADR carries why it changed.
-- *A restatement of a surface that already owns it.* A rule that both points at an owning file and
-  repeats its content has doubled the reading and created a second thing to keep true.
-- *Narrative of the incident that prompted it.* Keep the instruction it produced.
+- Short sentences, one idea each. A sentence past about 25 words is a signal to split it.
+- An entry in `CLAUDE.md` is about 5 lines. In a topic file, 40 lines is the point to stop and
+  ask whether what has accumulated is the rule or the argument for it.
+- Where a reader needs the reasoning, point at it in one clause: "why: `docs/adr/0014`".
 
-**A standard nothing checks is a prose hint.** The runaway file above had a template asking for
-"2-3 sentences"; that is why this standard names its enforcer. `wrap-it-up`'s truth pass reads
-these documents back each wrap and reports what is over — it reports only, since changing a rule
-goes through the same approval as writing one.
+These numbers are triggers to look, not hard ceilings.
+
+**Not rules — leave these out:**
+
+| Shape | Looks like | Where it belongs |
+|---|---|---|
+| Revision history | "raised to 1400 on …, to 1500 on …" | the ADR; the rule states today's value |
+| Incident story | "a second import duplicated a lane" | the ADR or review log; keep only the instruction |
+| A date, milestone or task as justification | "sharpened at M47", "the 2026-09-02 feedback round" | git and the ADR |
+| A copy of what another file or the code holds | a list of every module, a repeat of `testing.md` | a pointer to that file |
+
+Bad: "File-size cap is 2400 lines (raised from the global 800, to 1400 on 2026-08-04, … — three
+times the cap pushed toward changes that made the code worse …)."
+Good: "File-size cap is 2400 lines. Split a file only where a real seam exists, never to meet the
+number."
+
+**An override names what it overrides.** A project rule beats a stack rule, which beats a global
+one. A rule that contradicts another without saying so wins without anyone deciding it should.
+Write it as "Overrides `<file>`: <what is different here>." When a project keeps overriding the
+same store rule, the store rule is the likely defect, and it is fixed in the store.
+
+**A standard nothing checks is a prose hint.** `wrap-it-up` applies this standard when it proposes
+a rule. Its truth pass reads existing entries back each wrap and offers a rewrite for any that fail
+it, through the same approval gate as a new rule.
 
 ## Error Handling
 
