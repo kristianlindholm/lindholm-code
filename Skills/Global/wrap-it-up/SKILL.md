@@ -69,7 +69,7 @@ the casing of existing cells.
 
 - docs/PROGRESS.md, README, CHANGELOG → applied **autonomously** (all reversible via git).
 - **PRD → read for context only.** No writes.
-- **Project-rule additions → confirmation gate.** The gated surface is `CLAUDE.md`, `docs/rules/`, `docs/architecture/` and `docs/adr/` together — the gate follows the rule, not the file, so routing a rule into a topic file never routes it past the user. Show the diff and ask: "Proposed addition to `<file>`: [diff]. Add? (Y/N)" Reject = skip that edit only; continue.
+- **Project-rule additions → confirmation gate.** The gated surface is `CLAUDE.md`, `docs/rules/`, `docs/architecture/` and `docs/adr/` together — the gate follows the rule, not the file, so routing a rule into a topic file never routes it past the user. Show the diff and ask: "Proposed addition to `<file>`: [diff]. Add? (Y/N)" Reject = skip that edit only; continue. How the rule is written, and what happens when it clashes with one already in force, is in "Proposing a rule".
 - **Say where it lands, as part of the proposal.** A rule binding every change stays in `CLAUDE.md`; one binding a practice goes to `docs/rules/<practice>.md`; an architecture fact goes to `docs/architecture/<subsystem>.md`; the reasoning behind any of them goes to an ADR. Adding a topic file means adding its line to the `## Rules` index in the same diff — a file missing from the index is one nothing finds. Routing is part of what is approved, not an implementation detail decided afterwards.
 - **Git operation → its own explicit gate.** Always print the commit message(s) and git actions in full before executing — even when a default workflow is saved. See the Git Ritual section for the exact format. Awareness over automation.
 
@@ -275,7 +275,7 @@ docs/PROGRESS.md is an autonomous surface (see "Confirmation Model"), so apply t
 without a gate and report in one line what changed. Never carry a claim you have found false into
 the commit.
 
-**Step 3 — check the index resolves, and report anything over the standard.** Two cheap reads,
+**Step 3 — check the index resolves, and queue rewrites for entries that fail the standard.** Two cheap reads,
 both of which catch failures nothing else would.
 
 *The index and the files must agree.* Every line in `CLAUDE.md`'s `## Rules` index points at a
@@ -288,16 +288,23 @@ rule applied to a project.
 pass finds the mismatch and reports it; it does not fix it here. `docs/PROGRESS.md` is autonomous
 and `CLAUDE.md` is not, and an index repair is no exception.
 
-*Report what is over the standard.* `coding-style.md` ("Authored governance documents") bounds
-these files and the entries inside them. Name any that exceed it, with its size, and stop there —
-**report, never silently rewrite.** Tightening a rule is a change like any other and goes through
-step 9's gate.
+*Queue a rewrite for any entry that fails the standard.* `coding-style.md` ("Authored governance
+documents") bounds these files and says how a rule is written. Read the rule entries in
+`CLAUDE.md` and the topic files back against it. An entry fails if it is over the size trigger, or
+carries a shape from its "Not rules" table: revision history, an incident story, a date or
+milestone as justification, or a copy of what another file holds.
 
-This check exists because a standard nothing reads back is a prose hint (`coding-style.md`
-records what that cost).
+For each failing entry, draft a condensed version and queue it for step 9, which writes it to the
+standard, checks it for clashes and asks. **Never rewrite silently.** Rules:
 
-Done: the index resolves in both directions or the mismatch is queued for step 9, and any file or
-entry over the standard is named with its size.
+- Condense in place. Moving content to another file is a routing change, not part of this pass.
+- Keep every instruction. Drop only the history, the story and the copies. Anything that is the
+  reasoning, and that no ADR holds yet, goes into an ADR in the same diff rather than being lost.
+- Queue at most three per wrap, largest first. Name the rest with their size; the next wrap
+  picks them up. A wrap is not a cleanup project.
+
+Done: the index resolves in both directions or the mismatch is queued for step 9, and each entry
+that fails the standard is either queued for a rewrite or named with its size.
 
 Done: every present-tense claim in docs/PROGRESS.md is true, corrected, or gone.
 
@@ -320,6 +327,53 @@ delta recorded in `docs/PROGRESS-ARCHIVE.md`. Up or level is expected. **Down is
 surface it before the git step. It may be legitimate — tests removed with the code they covered —
 but it is never assumed, and a milestone is not recorded as verified on a suite that lost tests
 for an unexplained reason.
+
+## Proposing a rule (step 9)
+
+Every addition to `CLAUDE.md`, `docs/rules/` or `docs/architecture/` goes through this, whether it
+came from this session or from the truth pass's rewrite queue. The standard is `coding-style.md`,
+"How a rule is written". This section is how to meet it at the moment of writing.
+
+**1. Route it.** Name the file it lands in (see Confirmation Model). Done: the destination is named.
+
+**2. Write it as an instruction for future work.** State what to do from now on, in short
+sentences. The finding that prompted it goes in the ADR or the review log, not in the rule.
+Before showing it, read it back and check: does it contain a date, a milestone or task number, a
+story of what went wrong, or a history of earlier values? If so, rewrite it. Done: the entry
+contains none of those, and no sentence runs past about 25 words.
+
+| Bad | Good |
+|---|---|
+| "Three separate feature requests in the 2026-09-02 round ran into this, so check it before designing anything time-anchored." | "The schema has no calendar dates. Check this before designing anything tied to a date." |
+| "Without this a second import duplicated a lane and left a connection pointing at nothing." | "An incoming identifier the map already holds is a reference, never new content." |
+
+**3. Check it against the rules already in force.** Read the rules on the same topic: the project's
+`CLAUDE.md`, the topic file the index names for it, `.claude/rules/<stack>/<topic>.md`, and the
+global `~/.claude/rules/<topic>.md`. Find them through the index and the topic name, not by
+sweeping directories. Done: each clash is named, or there is none.
+
+**4. Show it and ask.** Show the diff. With no clash, ask "Add? (Y/N)". With a clash, add one plain
+line, "This overrides `<file>`, which says <X>.", then offer:
+
+1. Override on purpose — the rule says "Overrides `<file>`: …"
+2. Change the proposal so it no longer clashes
+3. Drop it
+
+Which? (1-3)
+
+When the clash is with another rule of this project's own, option 1 means replacing that rule in
+the same diff. Two project rules that contradict each other are never both kept.
+
+If the overridden rule is a store rule (stack or global) and this project already overrides it
+elsewhere, say so in the same message: the store rule is the likely defect, and it is fixed in
+the store, not by another local exception.
+
+**A queued rewrite is a replacement, not an addition.** The truth pass already drafted it, so step
+2 is a read-back, not a second draft. Step 3 leaves out the entry being replaced, and step 4 asks
+"Replace? (Y/N)".
+
+One proposal per message. Done: each proposal has the user's answer, and only approved ones are
+written.
 
 ## Findings sweep
 
@@ -456,15 +510,16 @@ leave the rest untouched.
    milestone. Obey the no-loss invariant (relocate, never summarize or delete).
 7. **Truth pass** — read docs/PROGRESS.md back and check every present-tense claim against the
    surface that owns it; correct or delete what fails. Then check the `## Rules` index resolves
-   both ways, and report any file or entry over the `coding-style.md` standard (see "Truth pass
-   over docs/PROGRESS.md, and over the rules index").
+   both ways, and queue a rewrite for any rule entry that fails the `coding-style.md` standard
+   (see "Truth pass over docs/PROGRESS.md, and over the rules index").
    This step runs for every wrap, task-only commits included — steps 5-6 are skipped there, this
    one is not.
 8. **Graphify update (conditional):** Check whether graphify graph files exist in the project
    (look for `.graphify_chunk_*.files.txt` or a `.graphify_version` file at the project root).
    If found, invoke the graphify update workflow before the git step so that the updated graph
    is included in the milestone commit.
-9. If there are proposed rule additions → name the file each lands in → show diff → confirm.
+9. **Propose rules** — for each rule addition, and each rewrite the truth pass queued: route it,
+   write it to the standard, check it for clashes, show the diff, confirm (see "Proposing a rule").
 10. **Findings sweep** — route this session's outstanding findings: fix what this wrap can absorb,
     drop what is not real work, and propose a checklist entry only for work that sits outside this
     session's scope. Most wraps propose nothing. Each proposal is gated on its own (see "Findings
@@ -615,6 +670,8 @@ Merged: <e.g. M<n> merged --no-ff into main on <YYYY-MM-DD> (branch feat/...)>
 ## Common Mistakes
 
 - **Writing conversation claims the diff doesn't support.** Surface the conflict; don't write it.
+- **Writing a rule as the story of what went wrong.** A rule says what to do from now on. The
+  date, the milestone and the incident go in the ADR or the review log (see "Proposing a rule").
 - **Marking a milestone complete on red/unverified tests.** Record reality instead.
 - **Running the git step without showing the plan.** Always gate and print first.
 - **Reinventing docs/PROGRESS.md structure.** Match the existing file's sections as-is.
