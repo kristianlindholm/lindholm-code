@@ -272,3 +272,30 @@ Decide the intent: either those two artifacts should point at the diff-scoped
 `security-reviewer` agent instead (most likely correct — they describe per-route and per-endpoint
 concerns, not whole-codebase audits), or the skill's guard is wrong. Fixing item 1 removes the
 mechanism but not the contradictory instructions.
+
+---
+
+## 4. Measure whether the comment standard reduces comments — OPEN
+
+Opened 2026-12-03, with the "Comments" section in `Rules/Global/coding-style.md`.
+
+**Done when:** the next Planning_tool milestone's merge commit has been measured with the method
+below and the result compared with the baseline. If the comment share or the history count has
+not fallen clearly, the standard is not working and the cause needs finding before anything else.
+
+**Method.** Over `git show <commit> --unified=0 -- product`, count added lines, added comment
+lines (`^\+\s*(//|/\*|\*)`), and added comment lines matching
+`\bM[0-9]{1,3}\b|20[0-9]{2}-[0-9]{2}-[0-9]{2}|\breview|finding|previously|no longer|PRE-M`.
+
+**Baseline** `[verified]`, measured 2026-12-03 with that method:
+
+| Commit | Added lines | Comment lines | Share | History references |
+|---|---|---|---|---|
+| `566e38b` (M52/M53) | 1085 | 540 | 49% | 64 |
+| `0c4dbb6` (M51 close-out) | 918 | 470 | 51% | 57 |
+| `87b986f` (M51) | 3909 | 1576 | 40% | 137 |
+
+The whole product tree was 42% comment lines at the same date.
+
+The comment standard first has to be installed into `~/.claude/` (rules, agents, skills), or the
+next milestone runs on the old copies and the measurement says nothing.

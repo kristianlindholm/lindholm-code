@@ -110,6 +110,41 @@ ALWAYS validate at system boundaries:
 - Constants: `UPPER_SNAKE_CASE`
 - Custom hooks: `camelCase` with a `use` prefix
 
+## Comments
+
+Default to no comment. Code says what it does; a comment must earn its place.
+
+Write one only when it is one of these two:
+
+- **Purpose** — a file or exported-function header: what it is for and what it guarantees.
+  One to three lines, or the structured doc-comment format a stack rule requires (JSDoc, `///`).
+- **Guard** — a constraint a reader would otherwise "fix": "must run before X, because Y".
+  One or two lines. If the reason needs more, it belongs in an ADR; leave a pointer:
+  "why: docs/adr/0035". A comment a stack rule requires, such as Rust's `// SAFETY:` or the
+  reason on a lint suppression, is a guard.
+
+Before writing a comment, try a clearer name or a smaller function instead.
+
+Never in a comment:
+
+- How the code came to be: milestones, dates, review findings, measurements, earlier
+  behaviour. These go in the commit message, the review log, or the ADR.
+- Excuses: "simplified for now", "temporary", a bare `TODO`. The next reader takes them as
+  permission to copy the shortcut. Fix it now, or record it as a checklist task and leave no
+  comment.
+- A restatement of the line below it.
+
+```javascript
+// BAD: history, a finding and a measurement, none of which the code needs
+// Memoized at M53 after the security review measured 1688 ms on a 1000-batch plan
+// (docs/CHECKLIST.md 2026-09-06). Previously this walked every phase per batch.
+const totalDurCache = new Map();
+
+// GOOD: the one fact a reader would otherwise get wrong
+// Per call, not module-level: repeated envelope runs must not accumulate entries.
+const totalDurCache = new Map();
+```
+
 ## Code Smells to Avoid
 
 ### Deep Nesting
@@ -134,6 +169,7 @@ Before marking work complete:
 - [ ] Proper error handling
 - [ ] No hardcoded values (use constants or config)
 - [ ] No mutation (immutable patterns used)
+- [ ] Every comment is a purpose header or a guard; none carries history or an excuse
 
 ## Related rules
 

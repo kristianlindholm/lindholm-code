@@ -208,6 +208,12 @@ const result = await db.query(query, [userId]);
 - **console.log statements** — Remove debug logging before merge
 - **Missing tests** — New code paths without test coverage
 - **Dead code** — Commented-out code, unused imports, unreachable branches
+- **Comments that do not belong** — On added or changed lines only, flag any comment that is not
+  a purpose header or a guard (see the project's `coding-style.md`, "Comments"). Search the diff's
+  comment lines for milestone IDs (`M12`), dates, "review", "finding", "previously", "no longer",
+  "for now", "temporary" and bare `TODO`; each hit is history or an excuse. Also flag a comment
+  that restates the line below it, and a guard running past two lines without an ADR pointer.
+  Severity MEDIUM; the fix is to delete it, or move the reasoning to the commit message or an ADR
 
 ```typescript
 // BAD: Deep nesting + mutation
@@ -306,7 +312,7 @@ const usersWithPosts = await db.query(`
 
 ### Best Practices (LOW)
 
-- **TODO/FIXME without tickets** — TODOs should reference issue numbers
+- **TODO/FIXME in code** — Record the work as a checklist task or issue and remove the comment
 - **Missing JSDoc for public APIs** — Exported functions without documentation
 - **Poor naming** — Single-letter variables (x, tmp, data) in non-trivial contexts
 - **Magic numbers** — Unexplained numeric constants

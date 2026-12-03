@@ -102,6 +102,8 @@ For every part Step 3 marked test-first, run the `tdd` skill: a failing test (re
 
 Compile and type errors met along the way are part of the cycle; fix them and carry on. Do not dispatch an agent mid-cycle — Step 6 is where a build that will not come green is handed off.
 
+Comment only to `coding-style.md`'s "Comments" standard: no comment by default, a purpose header or a guard where one is needed. The checklist entry, the date, and why the code changed go in the commit message, not the code.
+
 Done: the task's done-criterion is met, and each part's covering tests have been run — whatever they report.
 
 The covering tests, not the whole suite. This is the inner loop, where the proving command is the narrowest one that settles the claim. Step 6 runs the full build and suite at the point the dispatch decision is made; running them here as well measures the same tree twice and buys nothing.
@@ -144,6 +146,8 @@ Done: every surface Step 3 named has been seen as an image and checked against `
 Run the reviewer agents named in Step 3: `code-reviewer` and each stack reviewer, plus `security-reviewer` if flagged. Invoking this skill is the request for those agents — dispatch them without re-asking. Scope every one of them to this task's diff, never the whole codebase: the codebase-wide audit is a separate gate that runs once, after the last milestone. Reviewing the diff yourself is not a substitute and does not partly satisfy this gate; if an agent cannot run, the gate is not passed — say so and stop for a decision. Resolve every CRITICAL and HIGH finding before the gate; record any accepted MEDIUM or LOW item.
 
 Before dispatching, snapshot the tree — this step runs before the commit gate, so the work under review is its own only copy. Run `git stash create` and record the commit id it prints; it writes a dangling commit and does **not** touch the working tree. Copy any untracked files `git status --porcelain` marks `??` into `.claude/scratch/`, since the stash commit does not capture them. Record `git diff --stat` and `git status --porcelain` as the before-figures, and re-run both when the agents return: compare before acting on any finding, per `agents.md`. If they diverge, stop and tell the user, naming the snapshot commit id and the scratch copies.
+
+**A fix carries no comment about the finding.** The finding, its severity and any measurement go in the commit message; the code gets a guard comment only if the fixed code would otherwise look wrong.
 
 **Then review the fix**, per `code-review.md`'s "The fix gets reviewed too": one further `code-reviewer` dispatch over the fix diff only. A new CRITICAL or HIGH from that pass is a design signal, not a cue to fix again — stop and raise it.
 
