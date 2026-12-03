@@ -39,6 +39,7 @@ Before marking code complete:
 - [ ] Errors are handled explicitly
 - [ ] No hardcoded secrets or credentials
 - [ ] No console.log or debug statements
+- [ ] Comments meet `coding-style.md` "Comments": purpose or guard only, no history or excuses
 - [ ] Tests exist for new functionality
 - [ ] Test coverage meets 80% minimum
 - [ ] No heavyweight resource (browser, database, container, server) started per test

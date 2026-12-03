@@ -211,7 +211,7 @@ When a library throws on hook usage, it almost always means React is duplicated.
 
 - **Surgical fixes only** -- don't refactor, just fix the error
 - **Never** disable type-checking or lint rules to "make it green"
-- **Never** add `// @ts-ignore` without an inline explanation and a TODO
+- **Never** add `// @ts-ignore` without a one-line inline reason; record any follow-up as a checklist task, not a TODO
 - **Always** re-run the build after each fix — do not stack changes
 - Fix root cause over suppressing symptoms
 - If the error indicates a real architectural problem (e.g., DB client imported into a Client Component), stop and report — do not paper over
