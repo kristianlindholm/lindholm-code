@@ -26,7 +26,7 @@ skips anything that is not a `.dart` file; the matcher only selects tools by nam
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": "Edit",
+        "matcher": "Write|Edit",
         "hooks": [
           {
             "type": "command",
