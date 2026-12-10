@@ -28,5 +28,8 @@ When creating PRs:
 4. Include test plan with TODOs
 5. Push with `-u` flag if new branch
 
+When a pull request is merged on GitHub, switch to `main`, pull it fast-forward only, and delete the
+merged branch locally and on the remote. If the pull cannot fast-forward, stop and report.
+
 > For the full development process (planning, TDD, code review) before git operations,
 > see [development-workflow.md](development-workflow.md).
