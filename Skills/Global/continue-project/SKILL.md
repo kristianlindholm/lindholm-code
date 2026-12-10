@@ -40,14 +40,16 @@ List what is currently activated in `.claude/rules/`, `.claude/skills/`, and `.c
 | `Gemfile`, `*.rb` | Ruby |
 | `pubspec.yaml`, `*.dart` | Dart / Flutter |
 
-For each detected language, check whether its ruleset, skills, and agents are already present under `.claude/`. If everything is present, there is no gap.
+Also look for tooling: a Dockerfile, Prisma schema, `@nestjs/core`, Postgres or Redis in a manifest or compose file, a migrations folder, a CI deploy workflow. `/new-project` Gate 2 step 1 maps each to its skills.
+
+For each detected language or tooling, check whether its ruleset, skills, and agents are already present under `.claude/`. If everything is present, there is no gap.
 
 If a gap is found, ask once:
 > "The project appears to use [language] but [ruleset / skill / agent] is not activated. Activate now? (Y/N)"
 
 On no: proceed — do not ask again this session.
 
-On yes: activate the missing artifacts by performing `/new-project`'s activation procedure (Gate 2, steps 1-4) for each detected-but-missing language. Map each detected language to its row in that skill's tech-choice table, and source the copies from the store root (see below). That procedure is the single source of truth for the copy: which artifacts map to which language, where they land (`.claude/rules/<lang>/<topic>.md` with the `Stack_specific/` marker dropped), deduplication, and skip-on-no-match.
+On yes: activate the missing artifacts by performing `/new-project`'s activation procedure (Gate 2, steps 1-4) for each detected-but-missing language or tooling. Map each one to its row in that skill's tech-choice or tooling table, and source the copies from the store root (see below). That procedure is the single source of truth for the copy: which artifacts map to which language, where they land (`.claude/rules/<lang>/<topic>.md` with the `Stack_specific/` marker dropped), deduplication, and skip-on-no-match.
 
 Then give each newly copied rule its line in `CLAUDE.md`'s `## Rules` index. **In a project that
 predates the index there is no such heading** — add it, listing the rules already provisioned
