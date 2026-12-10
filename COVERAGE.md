@@ -114,4 +114,5 @@ coverage provided by a cross-stack artifact rather than a language-specific one.
   language. They live in `Stack_specific/` because they are provisioned per-project — a
   project gets them when its stack includes the corresponding tool or infrastructure choice,
   regardless of which language it is written in. They have no matrix row; `new-project`
-  attaches them by tooling choice, not by language.
+  attaches them by tooling choice, not by language (Gate 2 step 1), as it does
+  `prisma-patterns` and `nestjs-patterns`.
