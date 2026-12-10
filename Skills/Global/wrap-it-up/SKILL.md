@@ -33,7 +33,7 @@ redirects you there if it detects a non-clean boundary (see Boundary Guard).
 
 | File | Handling | Mandatory? |
 |------|----------|------------|
-| PRD (`docs/PRD.md`) | Reconcile requirements sections (target users, success criteria, constraints); read for context — do not write milestone status here | **Yes** — create if absent |
+| PRD (`docs/PRD.md`) | Compare with what shipped; propose any requirement change through step 9's gate. Never written without a yes, and never given milestone status | **Yes** — read every milestone wrap |
 | `docs/PROGRESS.md` | The **warm** handoff doc. Contains the **Delivery Milestones table**; flip the milestone row to the table's own "done" token; overwrite living-state sections in place; **roll completed history to the archive** (see "Keeping docs/PROGRESS.md bounded") | **Yes** — create if absent |
 | `docs/PROGRESS-ARCHIVE.md` | The **cold** append-only history (completed-milestone narratives, review logs, merge log). Not auto-loaded; consulted on demand. Roll history into it each wrap; never delete or rewrite existing entries | Created lazily on first rollup |
 | `docs/DESIGN.md` (+ `docs/styleboard.html`) | UI projects only. If a UI milestone changed the visual language, reconcile the tokens/sections with what shipped and regenerate the styleboard; the diff is ground truth | No — discovered |
@@ -43,15 +43,24 @@ redirects you there if it detects a non-clean boundary (see Boundary Guard).
 | `docs/architecture/<subsystem>.md` | How one subsystem is built and why. Where new architecture detail lands | No — rare |
 | `docs/adr/` + its `README.md` | Where a proposed rule's reasoning lands when it needs one. Gated like the rest; the ADR and its index row go in the same diff | No — rare |
 
-The PRD is a single file (`docs/PRD.md`). It is a requirements document —
-read it for context but do not add or modify milestone status there.
+The PRD is a single file (`docs/PRD.md`): what the product must do, for whom, and under what
+constraints. It grows as requirements are found, but only by what a reader needs to know that.
+At a milestone wrap, compare what shipped against it. Where a requirement changed during the
+milestone, propose the edit at step 9. Milestone status, history and how something was built never
+go in it.
 
 **The Delivery Milestones table lives in docs/PROGRESS.md.** Use the table's own status
 vocabulary — never hardcode. Read the legend (e.g. `Status: pending | in-progress | complete`)
-and use its terminal token (`complete`, `done`, `shipped`, …) when closing a milestone.
-**Preserve any parenthetical annotation** in the cell (e.g. `complete (engine backend)`) —
-update it, don't discard it. If the table has no legend, default to `complete` and match
-the casing of existing cells.
+and use its terminal token (`complete`, `done`, `shipped`, …) when closing a milestone. If the
+table has no legend, default to `complete` and match the casing of existing cells.
+
+**A finished row shrinks to its name, its status token and its date.** A short marker another
+skill adds to the token, such as `promote-prototype`'s `(hardened)`, stays with it. The scope,
+done-criteria and any prose annotation move verbatim to that milestone's section in the archive
+(see "Keeping docs/PROGRESS.md bounded"). Rows still pending keep their full scope and
+done-criteria, because `implement-milestone` reads them. While `.claude/wrap-it-up.json` records
+`"mode": "prototype"`, no row shrinks: `promote-prototype` hardens each one from its scope and
+done-criteria.
 
 ## Source of Truth & Baseline
 
@@ -68,7 +77,7 @@ the casing of existing cells.
 ## Confirmation Model
 
 - docs/PROGRESS.md, README, CHANGELOG → applied **autonomously** (all reversible via git).
-- **PRD → read for context only.** No writes.
+- **PRD → proposed edits only**, each through step 9's gate (see "Proposing a PRD change").
 - **Project-rule additions → confirmation gate.** The gated surface is `CLAUDE.md`, `docs/rules/`, `docs/architecture/` and `docs/adr/` together — the gate follows the rule, not the file, so routing a rule into a topic file never routes it past the user. Show the diff and ask: "Proposed addition to `<file>`: [diff]. Add? (Y/N)" Reject = skip that edit only; continue. How the rule is written, and what happens when it clashes with one already in force, is in "Proposing a rule".
 - **Say where it lands, as part of the proposal.** A rule binding every change stays in `CLAUDE.md`; one binding a practice goes to `docs/rules/<practice>.md`; an architecture fact goes to `docs/architecture/<subsystem>.md`; the reasoning behind any of them goes to an ADR. Adding a topic file means adding its line to the `## Rules` index in the same diff — a file missing from the index is one nothing finds. Routing is part of what is approved, not an implementation detail decided afterwards.
 - **Git operation → its own explicit gate.** Always print the commit message(s) and git actions in full before executing — even when a default workflow is saved. See the Git Ritual section for the exact format. Awareness over automation.
@@ -306,6 +315,11 @@ standard, checks it for clashes and asks. **Never rewrite silently.** Rules:
 Done: the index resolves in both directions or the mismatch is queued for step 9, and each entry
 that fails the standard is either queued for a rewrite or named with its size.
 
+**Step 4 — check what this wrap added.** Compare docs/PROGRESS.md with its version at
+`lastWrappedSha`. For every addition, ask whether it is current and essential for resuming work.
+History moves to the archive, and a fact another file owns becomes a pointer to it. Done: every
+addition is current and essential, or has moved.
+
 Done: every present-tense claim in docs/PROGRESS.md is true, corrected, or gone.
 
 ### The suite count does not belong in the warm doc
@@ -374,6 +388,18 @@ the store, not by another local exception.
 
 One proposal per message. Done: each proposal has the user's answer, and only approved ones are
 written.
+
+### Proposing a PRD change
+
+The PRD is the owner's statement of what the product must do, so it changes only with a yes.
+
+1. **Name what changed.** The requirement as the PRD states it, and what shipped instead or in
+   addition. Done: the difference is stated in one or two sentences.
+2. **Write the edit as a requirement.** What the product must do, for whom, under what
+   constraint. No milestone, date, history or implementation detail. Done: the edit reads back as
+   a requirement and nothing else.
+3. **Show it and ask.** Show the diff and ask "Change the PRD? (Y/N)". One proposal per message.
+   Done: each has an answer, and only approved ones are written.
 
 ## Findings sweep
 
@@ -501,15 +527,14 @@ leave the rest untouched.
 5. If a milestone is in progress: identify it and draft all doc reconciliations, surfacing any
    diff/claim conflicts. If this is a task-only commit, skip steps 5-6 — there is no milestone to
    reconcile.
-6. Apply PRD + docs/PROGRESS.md + README/CHANGELOG edits autonomously. Flip the milestone to the
-   table's own terminal token (preserving its annotation); the next `pending` row becomes
+6. Apply docs/PROGRESS.md + README/CHANGELOG edits autonomously, and queue any PRD change for
+   step 9. Flip the milestone to the table's own terminal token; the next `pending` row becomes
    "Next steps"; write the `RESUME HERE` section. **Then roll history to the archive** (see
-   "Keeping docs/PROGRESS.md bounded"): relocate the previously-current milestone's narrative +
-   review log — and at most one lingering legacy narrative — plus the Housekeeping merge line into
-   `docs/PROGRESS-ARCHIVE.md`, leaving the warm doc describing only the just-shipped + next
-   milestone. Obey the no-loss invariant (relocate, never summarize or delete).
+   "Keeping docs/PROGRESS.md bounded"): every item that section names, leaving the warm doc
+   holding only what is current. Obey the no-loss invariant (relocate, never summarize or delete).
 7. **Truth pass** — read docs/PROGRESS.md back and check every present-tense claim against the
-   surface that owns it; correct or delete what fails. Then check the `## Rules` index resolves
+   surface that owns it; correct or delete what fails. Check that everything this wrap added is
+   current and essential. Then check the `## Rules` index resolves
    both ways, and queue a rewrite for any rule entry that fails the `coding-style.md` standard
    (see "Truth pass over docs/PROGRESS.md, and over the rules index").
    This step runs for every wrap, task-only commits included — steps 5-6 are skipped there, this
@@ -518,8 +543,9 @@ leave the rest untouched.
    (look for `.graphify_chunk_*.files.txt` or a `.graphify_version` file at the project root).
    If found, invoke the graphify update workflow before the git step so that the updated graph
    is included in the milestone commit.
-9. **Propose rules** — for each rule addition, and each rewrite the truth pass queued: route it,
-   write it to the standard, check it for clashes, show the diff, confirm (see "Proposing a rule").
+9. **Propose rules and PRD changes** — for each rule addition, and each rewrite the truth pass
+   queued: route it, write it to the standard, check it for clashes, show the diff, confirm (see
+   "Proposing a rule"). Then each PRD change step 6 queued (see "Proposing a PRD change").
 10. **Findings sweep** — route this session's outstanding findings: fix what this wrap can absorb,
     drop what is not real work, and propose a checklist entry only for work that sits outside this
     session's scope. Most wraps propose nothing. Each proposal is gated on its own (see "Findings
@@ -574,12 +600,10 @@ follows it. The clear-to-proceed signal must be the last thing the user reads.
 
 ## Keeping docs/PROGRESS.md bounded (rollup to the archive)
 
-docs/PROGRESS.md is the **warm** handoff doc: it describes the *present* — the current
-milestone, what works now, open decisions, open future work — and stays roughly constant in
-size no matter how many milestones ship. Completed history lives in the **cold**
-`docs/PROGRESS-ARCHIVE.md` (append-only, tracked, never auto-loaded). Without this discipline the
-warm doc grows O(n) in milestone count: the template's "overwrite in place" was never enforced,
-and review logs / merge records had nowhere to go but the living doc.
+docs/PROGRESS.md is the **warm** handoff doc: it holds only what is current and essential — the
+current milestone, open decisions, open work, how to resume. `continue-project` reads it at every
+session start. Completed history lives in the **cold** `docs/PROGRESS-ARCHIVE.md` (append-only,
+tracked, never auto-loaded), and a fact another file owns is a pointer to that file.
 
 **No-loss invariant.** The rollup only ever *relocates* historical content — never summarizes,
 condenses, or deletes it. After a wrap, `docs/PROGRESS.md` + `docs/PROGRESS-ARCHIVE.md` together
@@ -590,24 +614,33 @@ in git, since docs/PROGRESS.md is tracked. This invariant is the acceptance chec
 
 **On each wrap, after flipping the milestone token, roll up:**
 
-1. **"Where we are"** keeps only the current (just-shipped) milestone in full narrative. Move the
-   **previously-current** milestone's narrative — with its full review log — into the archive.
-   **No backfill:** if legacy completed-milestone narratives still linger from before this
-   discipline, move only the **single oldest** this wrap (the backlog drains one per wrap; do not
-   mass-archive).
-2. **Housekeeping merge log** → append the merge-record prose to the archive, not the warm doc.
+1. **"Where we are"** keeps only the current (just-shipped) milestone in full narrative. Move every
+   earlier milestone's narrative — with its full review log — into the archive.
+2. **Delivery Milestones** → every finished row shrinks to name, status token and date (not in
+   prototype mode; see "Files In Scope"). Its scope, done-criteria and prose
+   annotation move verbatim to that milestone's archive section.
+3. **Final gate** → the checkbox and at most one status line. Notes about what a milestone adds to
+   the audit go to that milestone's review log in the archive.
+4. **"What works right now"** → describes what the product does by pointing at the PRD, which owns
+   it. It keeps only what no test settles: hand checks still owed, and how the build was verified.
+5. **Housekeeping merge log** → append the merge-record prose to the archive, not the warm doc.
    The warm doc keeps only the pointer line (below).
-3. **"Deferred / future tasks"** → when an entry has shipped, move its line to the archive (never
-   delete; git and the milestone table also record it). Open future work stays.
-4. **"Confirmed decisions" / "Environment gotchas"** → stay in the warm doc while they are live
-   guidance. When one is superseded, relocate the entry **verbatim** to the archive — never swap
-   it for an ADR pointer or delete it (the ADR may not carry the operational "do not reintroduce
-   X" phrasing).
+6. **"Deferred / future tasks"** → an entry that is done, shipped or dropped moves to the archive
+   (never deleted; git and the milestone table also record it). Only open work stays.
+7. **"Confirmed decisions" / "Environment gotchas"** → stay while they are live guidance that no
+   other file holds. One that `CLAUDE.md`, a topic file or an ADR holds in the same words moves
+   verbatim to the archive, replaced by a pointer. Keep it where the warm doc carries operational
+   phrasing ("do not reintroduce X") the other file lacks. A superseded one moves verbatim to the
+   archive.
+
+Apply all of it on every wrap, including to content that predates this rule. The first wrap on an
+older `PROGRESS.md` moves everything these items name, in one pass.
 
 **The archive is reachable, not a graveyard** (a rollup obligation, not optional polish):
 
 - One dated section per milestone: `### M<n> — <name> (<YYYY-MM-DD>)`, holding that milestone's
-  relocated narrative + review log + merge-log line — so a later lookup is one open + grep.
+  full table row, relocated narrative, review log and merge-log line — so a later lookup is one
+  open + grep.
 - The warm doc always carries a visible pointer (in the `## Housekeeping` slot):
   `Full history, the merge log & per-milestone review logs live in docs/PROGRESS-ARCHIVE.md`.
   The Delivery Milestones table is the always-visible index; the archive is the expand-on-demand
@@ -624,19 +657,20 @@ in git, since docs/PROGRESS.md is tracked. This invariant is the acceptance chec
 > Last updated: <YYYY-MM-DD>.
 
 ## Delivery Milestones
-<the milestone table from new-project — preserved across wraps; only status tokens change>
+<the milestone table from new-project. Pending rows keep scope and done-criteria; a finished row
+is name, status token and date only — the rest is in the archive>
 
 ## Final gate
-<the codebase-wide security-audit checkbox — preserved across wraps, never regenerated or
-removed. wrap-it-up does not tick it and does not trigger it: `continue-project` surfaces it
-once every milestone is complete, and `/security-check` ticks it>
+<the codebase-wide security-audit checkbox and at most one status line — never removed.
+wrap-it-up does not tick it and does not trigger it: `continue-project` surfaces it once every
+milestone is complete, and `/security-check` ticks it>
 
 ## Where we are
 <current milestone only — prior milestones roll to docs/PROGRESS-ARCHIVE.md>
 
 ## What works right now
-<verified capabilities — what works and how it was verified; any figure carries the wrap it was
-measured at, never a bare present-tense count>
+<a pointer to the PRD for what the product does, plus only what no test settles: hand checks
+still owed, and how the build was verified. No figure stated as currently true>
 
 ## How to run
 <commands, refreshed from the verification gate>
@@ -662,6 +696,7 @@ Full history, the merge log & per-milestone review logs live in `docs/PROGRESS-A
 > findings. Append-only, newest milestone first. Never edit or delete existing entries.
 
 ### M<n> — <name> (<YYYY-MM-DD>)
+**Milestone row:** <the full table row as it stood, scope, done-criteria and annotation, verbatim>
 <the milestone's relocated "Where we are" narrative, verbatim>
 **Review log:** <code / security / design verdicts, findings + measurements, dispositions, test deltas>
 Merged: <e.g. M<n> merged --no-ff into main on <YYYY-MM-DD> (branch feat/...)>
@@ -680,8 +715,9 @@ Merged: <e.g. M<n> merged --no-ff into main on <YYYY-MM-DD> (branch feat/...)>
   present only. Relocate, never delete (see "Keeping docs/PROGRESS.md bounded").
 - **Reading or loading `docs/PROGRESS-ARCHIVE.md` at session start.** It is cold storage —
   consult it only on demand, for a specific historical decision or review finding.
-- **Hardcoding the milestone status token.** Use the table's own legend (`complete`/`done`/…)
-  and keep its parenthetical annotations.
+- **Hardcoding the milestone status token.** Use the table's own legend (`complete`/`done`/…).
+- **Leaving a finished milestone row at full length.** It shrinks to name, status and date; the
+  rest moves to the archive.
 - **Treating this like `/save-session`.** This is for *completed* milestones, not checkpoints.
 - **Triaging the checklist.** Only commit `[x]` tasks `implement-task` finished; never scan, promote, or pick open `[ ]` items here. Appending a new `[ ]` entry the user approved at the findings sweep is not triaging (see "Findings sweep").
 - **Writing a figure as currently true where nothing updates it.** The warm doc's current-state

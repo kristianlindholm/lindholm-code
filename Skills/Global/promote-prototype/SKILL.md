@@ -179,7 +179,8 @@ review the whole codebase and produce findings belonging to other milestones.
 
 Mark each row as it merges by appending a parenthetical annotation to the status it already holds
 — `complete (hardened)`. Never replace the status token itself: `wrap-it-up` owns that column, reads
-the table's own vocabulary rather than a hardcoded word, and preserves parenthetical annotations.
+the table's own vocabulary rather than a hardcoded word, and keeps a short marker like this one
+when it shrinks a finished row.
 
 Done: every milestone has been reviewed, tested where `testing.md` says tests go, and re-verified against the
 feature log, with each pass merged and pushed. A milestone with UI has had its built screens seen

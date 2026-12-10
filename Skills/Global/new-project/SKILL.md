@@ -274,7 +274,11 @@ do not have to ask again.
    | Dart / Flutter | `Stack_specific/dart/` | `dart-flutter-patterns` | `flutter-reviewer`, `dart-build-resolver` |
    | F# | `Stack_specific/fsharp/` | `fsharp-testing` | `fsharp-reviewer` |
    | HarmonyOS / ArkTS | `Stack_specific/arkts/` | _(none)_ | _(none)_ |
-   | General web / frontend | `Stack_specific/web/` + `Stack_specific/design/` | `frontend-patterns`, `vite-patterns`, `e2e-testing` | `typescript-build-resolver` |
+   | Browser app, no framework (HTML, CSS and JavaScript or TypeScript) | `Stack_specific/web/` + `Stack_specific/design/` | `frontend-patterns`, `vite-patterns`, `e2e-testing` | `typescript-build-resolver` |
+
+   "Browser app, no framework" means the app's own code builds and updates the page, with no
+   React, Vue, Angular or similar. When its code is TypeScript or it has a `package.json`, match
+   the TypeScript / JavaScript row as well.
 
    Tooling choices add skills the same way, whatever the language: PostgreSQL adds
    `postgres-patterns` and `database-migrations`; any database with migrations adds
@@ -382,7 +386,8 @@ Create docs/PROGRESS.md with this structure:
 - [ ] Full codebase security audit — run `/security-check` once every milestone above is complete.
 ```
 
-One row per milestone. wrap-it-up fills in all other docs/PROGRESS.md sections on the first wrap.
+One row per milestone. wrap-it-up fills in all other docs/PROGRESS.md sections on the first wrap,
+and shrinks each finished row to its name, status and date, moving the rest to the archive.
 
 The Final gate is deliberately not a milestone. It produces no code, `/implement-milestone`
 never runs it, and `wrap-it-up` never triggers it. Each milestone already gets a diff-scoped
