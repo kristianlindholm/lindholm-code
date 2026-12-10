@@ -22,6 +22,8 @@ referenced here, not restated.
   file — it was put there because it binds every change.
 - Rules state the standard to meet. Skills state how to do the work. Agents are who
   does delegated work in a separate context.
+- When writing to a file loaded into every session, write only what the next session needs,
+  in as few words as will carry it.
 - Read the project's `CLAUDE.md` and `PRD.md` before starting work. `CLAUDE.md` is an index:
   it carries the rules binding every change plus a `## Rules` table pointing at the topic
   files holding the rest. Open the ones the work in hand selects — not all of them, and not

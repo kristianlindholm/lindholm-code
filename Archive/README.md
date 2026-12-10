@@ -128,3 +128,26 @@ section to host it. It was advice to the operator, not a standard.
 what both surviving consumers already assume it means. Restoring this file under that name would
 recreate the collision it was retired for. Restore the content under a different name, or not at
 all.
+
+### `Rules/Stack_specific/web/` — all six files, retired 2026-12-10
+
+**What they were.** `coding-style.md`, `hooks.md`, `patterns.md`, `performance.md`, `security.md`
+and `testing.md`, provisioned by `new-project`'s "General web / frontend" row.
+
+**Why they were retired.** They were written for React and Next.js marketing sites and
+server-hosted apps: hero sections and scroll effects, Core Web Vitals and download budgets,
+TanStack and Zustand, security headers and upload handling, pnpm and ESLint hooks, and testing
+at five screen widths in three browsers. But that row is the only one that provisions `web/`, and
+React, Vue, Angular and Nuxt projects take their own rows instead. So the files only ever reached
+browser apps built without a framework, mostly with no build step, where almost none of it applied.
+
+**What replaced them.** New files under the same names, written for browser apps with no
+framework. They keep what applied: escaping data on the way into the page, a content security
+policy, compositor-friendly animation, and testing the keyboard paths recorded in `DESIGN.md`.
+`patterns.md` has no successor; React projects get the React rules. The useful npm hook advice
+(`tsc --incremental` with a timeout, Stylelint) moved to `typescript/hooks.md`.
+
+**Known defects — do not reinstate.** `hooks.md`'s JSON examples used a format Claude Code does not
+accept (`command` directly under the matcher, a `$FILE_PATH` variable that is never set). Its file
+size guard hard-coded 800 lines, which blocks files a project has allowed. `testing.md` named a
+fixed browser list and fixed screen widths.

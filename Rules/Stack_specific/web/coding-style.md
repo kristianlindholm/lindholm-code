@@ -1,100 +1,39 @@
-> This file extends the global `coding-style.md` rule with web-specific frontend content.
+---
+paths:
+  - "**/*.html"
+  - "**/*.js"
+  - "**/*.css"
+  - "**/*.ts"
+---
+> This file extends the global `coding-style.md` rule for browser apps written without a framework:
+> plain HTML, CSS and JavaScript or TypeScript, where the app's own code builds and updates the page.
+> Real HTML elements and colour tokens are covered by `design/design-principles.md`.
 
 # Web Coding Style
 
-## File Organization
+## Building the Page
 
-Organize by feature or surface area, not by file type:
+- Put data on the page as text: `textContent`, `setAttribute`, `createElement`. Never build HTML
+  from data with `innerHTML` or string concatenation.
+- Build each part of the screen completely, then attach it in one step. A half-built part on the
+  page shows flicker and can be read mid-update.
+- When the screen is redrawn, keep what the user is doing: focus, scroll position, an open editor,
+  a value being typed. A redraw that drops them breaks every control on that screen.
+- Do post-render work (measuring, focusing) when the element is attached, not on a timer.
+- Remove event listeners and timers along with the elements they belong to.
 
-```text
-src/
-├── components/
-│   ├── hero/
-│   │   ├── Hero.tsx
-│   │   ├── HeroVisual.tsx
-│   │   └── hero.css
-│   ├── scrolly-section/
-│   │   ├── ScrollySection.tsx
-│   │   ├── StickyVisual.tsx
-│   │   └── scrolly.css
-│   └── ui/
-│       ├── Button.tsx
-│       ├── SurfaceCard.tsx
-│       └── AnimatedText.tsx
-├── hooks/
-│   ├── useReducedMotion.ts
-│   └── useScrollProgress.ts
-├── lib/
-│   ├── animation.ts
-│   └── color.ts
-└── styles/
-    ├── tokens.css
-    ├── typography.css
-    └── global.css
-```
+## Code Organisation
 
-## CSS Custom Properties
+- One module per screen or feature, plus shared modules for the model and the drawing helpers.
+  Keep logic that computes results free of DOM access, so it runs and tests without a page.
+- Make load order explicit. Where scripts load as plain `<script>` tags, a module may only use
+  what loaded before it; resolve a later module when it is first needed, not at load time.
+- Keep each module's public surface to one named object or a set of named exports. No globals
+  beyond that.
 
-Define design tokens as variables. Do not hardcode palette, typography, or spacing repeatedly:
+## Styles and Motion
 
-```css
-:root {
-  --color-surface: oklch(98% 0 0);
-  --color-text: oklch(18% 0 0);
-  --color-accent: oklch(68% 0.21 250);
-
-  --text-base: clamp(1rem, 0.92rem + 0.4vw, 1.125rem);
-  --text-hero: clamp(3rem, 1rem + 7vw, 8rem);
-
-  --space-section: clamp(4rem, 3rem + 5vw, 10rem);
-
-  --duration-fast: 150ms;
-  --duration-normal: 300ms;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-```
-
-## Animation-Only Properties
-
-Prefer compositor-friendly motion:
-- `transform`
-- `opacity`
-- `clip-path`
-- `filter` (sparingly)
-
-Avoid animating layout-bound properties:
-- `width`
-- `height`
-- `top`
-- `left`
-- `margin`
-- `padding`
-- `border`
-- `font-size`
-
-## Semantic HTML First
-
-```html
-<header>
-  <nav aria-label="Main navigation">...</nav>
-</header>
-<main>
-  <section aria-labelledby="hero-heading">
-    <h1 id="hero-heading">...</h1>
-  </section>
-</main>
-<footer>...</footer>
-```
-
-Do not reach for generic wrapper `div` stacks when a semantic element exists. The semantic element
-already carries the behaviour you would otherwise hand-write: `<button>` gives Enter and Space
-activation, `disabled`, focusability, and form submit; `<form>` gives submit-on-Enter, autofill,
-and reset; `<a href>` gives middle-click, open-in-new-tab, and the browser's own history handling.
-A `div` with a click handler reimplements a subset of that in more code.
-
-## Naming
-
-- Components: PascalCase (`ScrollySection`, `SurfaceCard`)
-- Hooks: `use` prefix (`useReducedMotion`)
-- CSS classes: kebab-case or utility classes
-- Animation timelines: camelCase with intent (`heroRevealTl`)
+- Styles live in stylesheets, not in inline `style` strings built in code, except values computed
+  at runtime (a position, a width).
+- Animate `transform` and `opacity`. Animating size or position properties forces the page to
+  re-lay out on every frame.

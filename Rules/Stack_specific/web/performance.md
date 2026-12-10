@@ -1,65 +1,19 @@
-> Web application performance standards: Core Web Vitals targets and bundle budgets. There is no
-> global counterpart — this file stands on its own.
+---
+paths:
+  - "**/*.html"
+  - "**/*.js"
+  - "**/*.css"
+  - "**/*.ts"
+---
+> This file covers application performance for browser apps written without a framework. There is
+> no global counterpart.
 
 # Web Performance Rules
 
-## Core Web Vitals Targets
-
-| Metric | Target |
-|--------|--------|
-| LCP | < 2.5s |
-| INP | < 200ms |
-| CLS | < 0.1 |
-| FCP | < 1.5s |
-| TBT | < 200ms |
-
-## Bundle Budget
-
-| Page Type | JS Budget (gzipped) | CSS Budget |
-|-----------|---------------------|------------|
-| Landing page | < 150kb | < 30kb |
-| App page | < 300kb | < 50kb |
-| Microsite | < 80kb | < 15kb |
-
-## Loading Strategy
-
-1. Inline critical above-the-fold CSS where justified
-2. Preload the hero image and primary font only
-3. Defer non-critical CSS or JS
-4. Dynamically import heavy libraries
-
-```js
-const gsapModule = await import('gsap');
-const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-```
-
-## Image Optimization
-
-- Explicit `width` and `height`
-- `loading="eager"` plus `fetchpriority="high"` for hero media only
-- `loading="lazy"` for below-the-fold assets
-- Prefer AVIF or WebP with fallbacks
-- Never ship source images far beyond rendered size
-
-## Font Loading
-
-- Max two font families unless there is a clear exception
-- `font-display: swap`
-- Subset where possible
-- Preload only the truly critical weight/style
-
-## Animation Performance
-
-- Animate compositor-friendly properties only
-- Use `will-change` narrowly and remove it when done
-- Prefer CSS for simple transitions
-- Use `requestAnimationFrame` or established animation libraries for JS motion
-- Avoid scroll handler churn; use IntersectionObserver or well-behaved libraries
-
-## Performance Checklist
-
-- [ ] All images have explicit dimensions
-- [ ] No accidental render-blocking resources
-- [ ] No layout shifts from dynamic content
-- [ ] Motion stays on compositor-friendly properties
-- [ ] Third-party scripts load async/defer and only when needed
+- The budget is the largest input the app will realistically be given, not the first page load.
+  Measure against that input.
+- Count work (items visited, elements created, redraws), not time. A count gives the same figure on
+  any machine; see the global `testing.md`.
+- Keep a redraw in proportion to what changed. An edit to one item does not rebuild every screen.
+- Any limit on input size names every dimension the input controls (items, nesting, text length),
+  and the app says so in words when it refuses an input.

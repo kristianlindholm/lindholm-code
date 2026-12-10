@@ -1,55 +1,39 @@
-> This file extends the global `testing.md` rule with web-specific testing content.
+---
+paths:
+  - "**/*.html"
+  - "**/*.js"
+  - "**/*.css"
+  - "**/*.ts"
+---
+> This file extends the global `testing.md` rule for browser apps written without a framework.
 
 # Web Testing Rules
 
-## Priority Order
+## Where Each Kind of Test Runs
 
-### 1. Visual Regression
+- **Unit and integration:** logic that computes results runs as plain functions under Node, with
+  no page. This is where most tests belong.
+- **What is drawn:** a property that exists only once rendered (geometry, colour, what is shown or
+  hidden) is tested by rendering it. Generated SVG or markup can often be checked under Node; real
+  layout needs a browser.
+- **End-to-end:** the main flows run in a headless browser that loads the real page and drives it
+  with real events: clicks, keys, focus.
 
-- Screenshot key breakpoints: 320, 768, 1024, 1440
-- Test hero sections, scrollytelling sections, and meaningful states
-- Use Playwright screenshots for visual-heavy work
-- If both themes exist, test both
+## What to Cover End to End
 
-### 2. Interaction Decisions
+- The app starts, under its own content security policy, with no page errors.
+- Each main flow completes: open or import, edit, save, export.
+- The keyboard paths and focus behaviour recorded in `docs/DESIGN.md` under Interaction decisions.
+  Where none is recorded for a surface, there is nothing to test there.
 
-Cover the keyboard paths and focus behaviour the project recorded in `docs/DESIGN.md` under
-Interaction decisions — a shortcut that was signed off but never wired up is a defect, and a
-regression test is how it stays wired. Where the project recorded no keyboard path for a surface,
-there is nothing to test here.
+## Driving the Page
 
-### 3. Performance
+- Drive the page the way its user does. A scripted value or a synthetic click can skip the event
+  the app listens for; check that the action actually reached the app before trusting a result.
+- Wait for a state, never for a fixed time.
+- A browser test shares the machine; run it alone, per the global `testing.md`.
 
-- Run Lighthouse or equivalent against meaningful pages
-- Keep CWV targets from [performance.md](performance.md)
+## Browsers and Screen Sizes
 
-### 4. Cross-Browser
-
-- Minimum: Chrome, Firefox, Safari
-- Test scrolling, motion, and fallback behavior
-
-### 5. Responsive
-
-- Test 320, 375, 768, 1024, 1440, 1920
-- Verify no overflow
-- Verify touch interactions
-
-## E2E Shape
-
-```ts
-import { test, expect } from '@playwright/test';
-
-test('landing hero loads', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('h1')).toBeVisible();
-});
-```
-
-- Avoid flaky timeout-based assertions
-- Prefer deterministic waits
-
-## Unit Tests
-
-- Test utilities, data transforms, and custom hooks
-- For highly visual components, visual regression often carries more signal than brittle markup assertions
-- Visual regression supplements coverage targets; it does not replace them
+Test the browsers and screen sizes the project records its users actually use, in `docs/DESIGN.md`.
+Do not test a fixed list.
