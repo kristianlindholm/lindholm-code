@@ -61,7 +61,7 @@ coverage provided by a cross-stack artifact rather than a language-specific one.
 | Nuxt | yes | nuxt4-patterns | — | shared (typescript-reviewer) | shared (typescript-build-resolver) | Partial |
 | Ruby | yes | — | — | — | — | Minimal |
 | HarmonyOS / ArkTS | yes | — | — | — | — | Minimal |
-| General web | yes | frontend-patterns, vite-patterns | e2e-testing | — | shared (typescript-build-resolver) | Support |
+| Browser app, no framework | yes | frontend-patterns, vite-patterns | e2e-testing | — | shared (typescript-build-resolver) | Support |
 
 ## Notes on intentional gaps
 
@@ -80,7 +80,7 @@ coverage provided by a cross-stack artifact rather than a language-specific one.
   `new-project`; skills and agents are added on demand, not pre-built.
 - **Shared web design rules.** `Rules/Stack_specific/design/` (`design-quality.md`,
   `design-principles.md`) is a framework-agnostic ruleset, not a language row. `new-project`
-  provisions it alongside every web frontend stack (React, Angular, Vue, Nuxt, General web),
+  provisions it alongside every web frontend stack (React, Angular, Vue, Nuxt, browser app with no framework),
   so design standards apply regardless of framework. Native-UI stacks (Swift, Kotlin, Flutter,
   ArkTS) do not receive it — these rules are web-specific (CSS tokens, viewport, DOM semantics).
 - **Accessibility conformance is out of scope by design.** No rule, skill, or agent in this store
