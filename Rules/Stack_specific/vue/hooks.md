@@ -30,7 +30,7 @@ Run on `*.vue`, `*.ts`, and `*.tsx` after edits. Scope to changed files where po
 ## Sequencing
 
 ```bash
-# changed files only
+# changed files only; $FILE is the edited path, read from tool_input.file_path on the hook's stdin
 eslint --fix "$FILE"
 prettier --write "$FILE"
 # project-wide, debounced
