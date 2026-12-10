@@ -103,6 +103,11 @@ Done: the project is classified as first-session, resumable-from-session-file, r
   this is drift — a GitHub-backed project has lost its remote. Make it a stopping
   condition; do not begin work until it is fixed (re-add the remote, or republish via
   `gh repo create --source=. --remote=origin --push`).
+  Then run `git fetch origin` and compare local `main` with `origin/main`
+  (`git rev-list --left-right --count main...origin/main`). Behind means work was merged on
+  GitHub and never pulled; ahead means commits not yet pushed; both means they have diverged.
+  Also note when the checked-out branch is one GitHub has already merged. Each is drift, reported
+  in Step 5. Offer a fast-forward pull only when local `main` is purely behind.
 - **`none`:** no version control — skip the git checks below entirely.
 - **No `gitBackend` (legacy config):** if `origin` resolves, record `gitBackend: github`;
   if the config has `remote: null` or no remote, flag the legacy local-only project as a
@@ -151,5 +156,6 @@ Done: the current state and recommended next action are reported, and no new wor
 - Uncommitted changes not related to the current milestone
 - Files modified after `lastWrappedSha` that are not part of ongoing work
 - Documented milestone status that does not match the actual codebase state
+- Local `main` behind, ahead of, or diverged from `origin/main`, or a checked-out branch GitHub has already merged
 
 Uncommitted work-in-progress on the current milestone is not drift — surface it but do not block on it.
