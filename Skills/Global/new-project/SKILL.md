@@ -253,11 +253,11 @@ do not have to ask again.
 
    | Tech choice | Ruleset directory | Skills | Agents |
    |---|---|---|---|
-   | TypeScript / JavaScript | `Stack_specific/typescript/` | `frontend-patterns`, `backend-patterns` | `typescript-reviewer`, `typescript-build-resolver` |
+   | TypeScript / JavaScript | `Stack_specific/typescript/` | `backend-patterns` | `typescript-reviewer`, `typescript-build-resolver` |
    | React | `Stack_specific/react/` + `Stack_specific/typescript/` + `Stack_specific/design/` | `react-patterns`, `frontend-patterns`, `react-testing` | `react-reviewer`, `react-build-resolver` |
-   | Angular | `Stack_specific/angular/` + `Stack_specific/typescript/` + `Stack_specific/design/` | `angular-developer`, `frontend-patterns` | `typescript-reviewer`, `typescript-build-resolver` |
-   | Vue | `Stack_specific/vue/` + `Stack_specific/typescript/` + `Stack_specific/design/` | `frontend-patterns`, `vite-patterns` | `typescript-reviewer`, `typescript-build-resolver` |
-   | Nuxt | `Stack_specific/nuxt/` + `Stack_specific/typescript/` + `Stack_specific/design/` | `nuxt4-patterns`, `frontend-patterns`, `vite-patterns` | `typescript-reviewer`, `typescript-build-resolver` |
+   | Angular | `Stack_specific/angular/` + `Stack_specific/typescript/` + `Stack_specific/design/` | `angular-developer` | `typescript-reviewer`, `typescript-build-resolver` |
+   | Vue | `Stack_specific/vue/` + `Stack_specific/typescript/` + `Stack_specific/design/` | `vite-patterns` | `typescript-reviewer`, `typescript-build-resolver` |
+   | Nuxt | `Stack_specific/nuxt/` + `Stack_specific/typescript/` + `Stack_specific/design/` | `nuxt4-patterns`, `vite-patterns` | `typescript-reviewer`, `typescript-build-resolver` |
    | Python | `Stack_specific/python/` | `python-patterns`, `python-testing` | `python-reviewer` |
    | FastAPI | `Stack_specific/python/` | `python-patterns`, `fastapi-patterns`, `python-testing` | `python-reviewer`, `fastapi-reviewer` |
    | Django | `Stack_specific/python/` | `python-patterns`, `django-patterns`, `python-testing` | `python-reviewer`, `django-reviewer`, `django-build-resolver` |
@@ -274,7 +274,7 @@ do not have to ask again.
    | Dart / Flutter | `Stack_specific/dart/` | `dart-flutter-patterns` | `flutter-reviewer`, `dart-build-resolver` |
    | F# | `Stack_specific/fsharp/` | `fsharp-testing` | `fsharp-reviewer` |
    | HarmonyOS / ArkTS | `Stack_specific/arkts/` | _(none)_ | _(none)_ |
-   | Browser app, no framework (HTML, CSS and JavaScript or TypeScript) | `Stack_specific/web/` + `Stack_specific/design/` | `frontend-patterns`, `vite-patterns`, `e2e-testing` | `typescript-build-resolver` |
+   | Browser app, no framework (HTML, CSS and JavaScript or TypeScript) | `Stack_specific/web/` + `Stack_specific/design/` | — | — |
 
    "Browser app, no framework" means the app's own code builds and updates the page, with no
    React, Vue, Angular or similar. When its code is TypeScript or it has a `package.json`, match
@@ -282,9 +282,9 @@ do not have to ask again.
 
    Tooling choices add skills the same way, whatever the language: PostgreSQL adds
    `postgres-patterns` and `database-migrations`; any database with migrations adds
-   `database-migrations`; and Prisma, NestJS, Redis, Docker, a deploy pipeline and browser e2e
-   add `prisma-patterns`, `nestjs-patterns`, `redis-patterns`, `docker-patterns`,
-   `deployment-patterns` and `e2e-testing`.
+   `database-migrations`; Vite adds `vite-patterns`; and Prisma, NestJS, Redis, Docker, a deploy
+   pipeline and browser end-to-end tests with Playwright add `prisma-patterns`, `nestjs-patterns`,
+   `redis-patterns`, `docker-patterns`, `deployment-patterns` and `e2e-testing`.
 
 2. Copy each matched ruleset directory (the "Ruleset directory" column) from
    `<storeRoot>/Rules/`

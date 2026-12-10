@@ -48,7 +48,7 @@ coverage provided by a cross-stack artifact rather than a language-specific one.
 | Swift | yes | swiftui-patterns | swift-protocol-di-testing | swift-reviewer | swift-build-resolver | Full |
 | Python | yes | python-patterns | python-testing | python-reviewer | — | Partial |
 | FastAPI | yes | fastapi-patterns | python-testing | fastapi-reviewer | — | Partial |
-| TypeScript | yes | frontend-patterns, backend-patterns | shared (e2e-testing, react-testing) | typescript-reviewer | typescript-build-resolver | Partial |
+| TypeScript | yes | backend-patterns | shared (e2e-testing, react-testing) | typescript-reviewer | typescript-build-resolver | Partial |
 | C++ | yes | — | cpp-testing | cpp-reviewer | cpp-build-resolver | Partial |
 | C# | yes | — | csharp-testing | csharp-reviewer | — | Partial |
 | F# | yes | — | fsharp-testing | fsharp-reviewer | — | Partial |
@@ -57,11 +57,11 @@ coverage provided by a cross-stack artifact rather than a language-specific one.
 | PHP | yes | — | — | php-reviewer | — | Partial |
 | Perl | yes | perl-patterns | perl-testing | — | — | Partial |
 | Angular | yes | angular-developer | — | shared (typescript-reviewer) | shared (typescript-build-resolver) | Partial |
-| Vue | yes | shared (frontend-patterns, vite-patterns) | — | shared (typescript-reviewer) | shared (typescript-build-resolver) | Partial |
+| Vue | yes | shared (vite-patterns) | — | shared (typescript-reviewer) | shared (typescript-build-resolver) | Partial |
 | Nuxt | yes | nuxt4-patterns | — | shared (typescript-reviewer) | shared (typescript-build-resolver) | Partial |
 | Ruby | yes | — | — | — | — | Minimal |
 | HarmonyOS / ArkTS | yes | — | — | — | — | Minimal |
-| Browser app, no framework | yes | frontend-patterns, vite-patterns | e2e-testing | — | shared (typescript-build-resolver) | Support |
+| Browser app, no framework | yes | — | — | — | — | Support |
 
 ## Notes on intentional gaps
 
@@ -70,6 +70,10 @@ coverage provided by a cross-stack artifact rather than a language-specific one.
   adds little. Django is the exception (migrations, settings) and has one.
 - **No dedicated TypeScript testing skill.** `e2e-testing` plus `react-testing` cover the
   TypeScript testing surface; a standalone `typescript-testing` skill would duplicate them.
+- **No skills for a browser app without a framework.** `frontend-patterns` is React-only and
+  stays on the React row. A patterns or testing skill for plain HTML, CSS and JavaScript is built
+  when a project needs one; until then the `web/` and `design/` rules carry the standard. A
+  TypeScript project also matches the TypeScript row; Vite and Playwright attach by tool choice.
 - **TS-framework reviewers are shared.** Angular, Vue, and Nuxt are TypeScript stacks and
   use `typescript-reviewer`; no framework-specific reviewer exists by design until a
   project shows the generic TypeScript review is insufficient.
@@ -103,8 +107,7 @@ coverage provided by a cross-stack artifact rather than a language-specific one.
   If a project ever does need conformance — a client requires it in procurement, or a tool becomes
   something delivered — restore the archived skill per `Archive/README.md`, which lists the defects
   to fix before trusting it.
-- **TypeScript backend sub-stack skills.** Beyond the general `frontend-patterns` /
-  `backend-patterns` in the matrix, the TypeScript backend surface also ships targeted skills
+- **TypeScript backend sub-stack skills.** Beyond `backend-patterns` in the matrix, the TypeScript backend surface also ships targeted skills
   provisioned when the stack calls for them: `prisma-patterns` (Prisma ORM, incl. Prisma 7)
   and `nestjs-patterns` (NestJS architecture). These are not per-language rows; they attach
   to a project by its chosen libraries.
