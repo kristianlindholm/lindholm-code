@@ -272,6 +272,7 @@ do not have to ask again.
    | F# | `Stack_specific/fsharp/` | `fsharp-testing` | `fsharp-reviewer` |
    | HarmonyOS / ArkTS | `Stack_specific/arkts/` | _(none)_ | _(none)_ |
    | General web / frontend | `Stack_specific/web/` + `Stack_specific/design/` | `frontend-patterns`, `vite-patterns`, `e2e-testing` | `typescript-build-resolver` |
+   | PostgreSQL | _(none)_ | `postgres-patterns`, `database-migrations` | _(none)_ |
 
 2. Copy each matched ruleset directory (the "Ruleset directory" column) from
    `<storeRoot>/Rules/`
