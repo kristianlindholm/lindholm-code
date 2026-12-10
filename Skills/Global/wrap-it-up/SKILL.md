@@ -300,7 +300,7 @@ and `CLAUDE.md` is not, and an index repair is no exception.
 *Queue a rewrite for any entry that fails the standard.* `coding-style.md` ("Authored governance
 documents") bounds these files and says how a rule is written. Read the rule entries in
 `CLAUDE.md` and the topic files back against it. An entry fails if it is over the size trigger, or
-carries a shape from its "Not rules" table: revision history, an incident story, a date or
+carries one of its "Not rules" shapes: revision history, an incident story, a date or
 milestone as justification, or a copy of what another file holds.
 
 For each failing entry, draft a condensed version and queue it for step 9, which writes it to the

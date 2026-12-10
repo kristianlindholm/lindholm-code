@@ -1,34 +1,9 @@
-# Hooks System
+# Hooks
 
-## Hook Types
+Hooks are commands Claude Code runs on its own: **PreToolUse** before a tool runs (validation),
+**PostToolUse** after it (formatting, checks), **Stop** when a turn ends (final verification). Stack
+rules name the hooks for each language.
 
-- **PreToolUse**: Before tool execution (validation, parameter modification)
-- **PostToolUse**: After tool execution (auto-format, checks)
-- **Stop**: When session ends (final verification)
-
-## Auto-Accept Permissions
-
-Use with caution:
-- Enable for trusted, well-defined plans
-- Disable for exploratory work
-- Never use dangerously-skip-permissions flag
-- Configure `allowedTools` in `~/.claude.json` instead
-
-## TodoWrite Best Practices
-
-Use TodoWrite tool to:
-- Track progress on multi-step tasks
-- Verify understanding of instructions
-- Enable real-time steering
-- Show granular implementation steps
-
-Todo list reveals:
-- Out of order steps
-- Missing items
-- Extra unnecessary items
-- Wrong granularity
-- Misinterpreted requirements
-
-## Related rules
-
-- [agents.md](agents.md) — orchestration and multi-step task tracking.
+- Never use the dangerously-skip-permissions flag. Grant trusted tools through the permission
+  settings instead.
+- Track multi-step work with the task list, so the user can see and correct the steps.
