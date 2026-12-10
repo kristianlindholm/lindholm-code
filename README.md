@@ -28,7 +28,7 @@ The framework is built on one distinction, applied everywhere:
 
 | Artifact | Answers | Example |
 |----------|---------|---------|
-| **Rule** | *WHAT* standard must be met | "Test coverage must be at least 80%" |
+| **Rule** | *WHAT* standard must be met | "Tests go where a wrong result would go unnoticed" |
 | **Skill** | *HOW* to do the work | The step-by-step TDD workflow that gets you there |
 | **Agent** | *WHO* does delegated work in a separate context | The code reviewer that checks the result |
 
@@ -127,7 +127,7 @@ Every feature moves through the same pipeline, defined in the rules and executed
 flowchart LR
     R0["0 Research and reuse<br/><i>search for proven<br/>implementations first</i>"]
     P1["1 Plan<br/><i>planner agent</i>"]
-    T2["2 TDD<br/><i>red, green, refactor<br/>80%+ coverage</i>"]
+    T2["2 TDD<br/><i>red, green, refactor</i>"]
     C3["3 Review<br/><i>code-reviewer and<br/>security-reviewer agents</i>"]
     G4["4 Commit<br/><i>conventional commits</i>"]
 

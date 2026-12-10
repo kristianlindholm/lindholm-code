@@ -117,4 +117,4 @@ After all tests pass, look for [refactor candidates](refactoring.md):
 
 When fixing a bug, find the root cause before writing the failing test — use the `systematic-debugging` skill for the investigation, then return here to drive the fix through the RED-GREEN gates.
 
-For language- and framework-specific test patterns, mocking setups, and coverage commands, see the matching language testing skill (for example `react-testing`, `python-testing`, `e2e-testing`). The coverage standard (80%) lives in `Rules/Global/testing.md`.
+For language- and framework-specific test patterns, mocking setups, and coverage commands, see the matching language testing skill (for example `react-testing`, `python-testing`, `e2e-testing`). Where tests go, and what a test must check, live in `Rules/Global/testing.md`.

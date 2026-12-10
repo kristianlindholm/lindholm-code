@@ -128,14 +128,13 @@ Use descriptive names that explain the scenario:
 
 ## Coverage
 
-- Target 80%+ line coverage
+- Coverage is not a target; use the report to find untested code where the global `testing.md` says tests go
 - Use **cargo-llvm-cov** for coverage reporting
 - Focus on business logic — exclude generated code and FFI bindings
 
 ```bash
 cargo llvm-cov                       # Summary
 cargo llvm-cov --html                # HTML report
-cargo llvm-cov --fail-under-lines 80 # Fail if below threshold
 ```
 
 ## Testing Commands

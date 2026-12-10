@@ -364,12 +364,8 @@ cover
 cover -report html
 open cover_db/coverage.html
 
-# Specific thresholds
+# Totals at a glance
 cover -test -report text | grep 'Total'
-
-# CI-friendly: fail under threshold
-cover -test && cover -report text -select '^lib/' \
-  | perl -ne 'if (/Total.*?(\d+\.\d+)/) { exit 1 if $1 < 80 }'
 ```
 
 ### Integration Testing
@@ -406,7 +402,7 @@ done_testing;
 - **Use `prove -l`**: Always include lib/ in `@INC`
 - **Name tests clearly**: `'user login with invalid password fails'`
 - **Test edge cases**: Empty strings, undef, zero, boundary values
-- **Aim for 80%+ coverage**: Focus on business logic paths
+- **Use coverage to find gaps, not as a target**: Focus on business logic paths
 - **Keep tests fast**: Mock I/O, use in-memory databases
 
 ### DON'T

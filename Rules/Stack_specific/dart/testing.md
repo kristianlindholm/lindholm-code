@@ -209,7 +209,6 @@ integration_test/
 
 ## Coverage
 
-- Target 80%+ line coverage for business logic (domain + state managers)
+- Coverage is not a target; use the report to find untested business logic (domain + state managers)
 - All state transitions must have tests: loading → success, loading → error, retry
 - Run `flutter test --coverage` and inspect `lcov.info` with a coverage reporter
-- Coverage failures should block CI when below threshold

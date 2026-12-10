@@ -39,9 +39,8 @@ def add(a, b):
 
 ### Coverage Requirements
 
-- **Target**: 80%+ code coverage
-- **Critical paths**: 100% coverage required
-- Use `pytest --cov` to measure coverage
+- Coverage is not a target; use the report to find untested code where the global `testing.md` says tests go
+- Use `pytest --cov` to produce the report
 
 ```bash
 pytest --cov=mypackage --cov-report=term-missing --cov-report=html
@@ -643,7 +642,7 @@ class TestUserService:
 - **Use fixtures**: Eliminate duplication with fixtures
 - **Mock external dependencies**: Don't depend on external services
 - **Test edge cases**: Empty inputs, None values, boundary conditions
-- **Aim for 80%+ coverage**: Focus on critical paths
+- **Use coverage to find gaps, not as a target**: Focus on critical paths
 - **Keep tests fast**: Use marks to separate slow tests
 
 ### DON'T

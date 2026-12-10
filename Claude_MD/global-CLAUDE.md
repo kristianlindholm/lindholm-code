@@ -199,7 +199,7 @@ Detailed standards are installed at `~/.claude/rules/`. Consult the relevant fil
 rather than reproducing its content:
 
 - `coding-style.md` — immutability, KISS/DRY/YAGNI, naming, comments, file organization, error handling.
-- `testing.md` — coverage target, TDD workflow, test structure.
+- `testing.md` — where tests go, kinds of test, what a test checks, TDD workflow, test structure.
 - `code-review.md` — when and how to review, severity levels.
 - `security.md` — OWASP Top 10, common vulnerability categories, pre-commit checks, secret management, security response protocol.
 - `git-workflow.md` — conventional commits, PR workflow.

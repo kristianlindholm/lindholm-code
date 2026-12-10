@@ -41,7 +41,7 @@ Before marking code complete:
 - [ ] No console.log or debug statements
 - [ ] Comments meet `coding-style.md` "Comments": purpose or guard only, no history or excuses
 - [ ] Tests exist for new functionality
-- [ ] Test coverage meets 80% minimum
+- [ ] Tests sit where `testing.md` "Where tests go" puts them, and check behaviour, not wording or layout
 - [ ] No heavyweight resource (browser, database, container, server) started per test
 
 ## Security Review Triggers

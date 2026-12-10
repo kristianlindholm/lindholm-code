@@ -172,14 +172,16 @@ Component test with RTL + JSDOM cannot:
 
 For those, use Playwright Component Testing or end-to-end Playwright/Cypress runs. See [e2e-testing skill](../../skills/e2e-testing/SKILL.md).
 
-## Coverage Targets
+## What to Test per Layer
 
-| Layer | Target |
+Coverage is not a target; use the report to find untested code where the global `testing.md` says tests go.
+
+| Layer | What to test |
 |---|---|
-| Pure utility functions | ≥90% |
-| Custom hooks | ≥85% |
-| Components (presentational) | ≥80% — behavior, not lines |
-| Container components | ≥70% — golden paths + error states |
+| Pure utility functions | every computation and its edge cases |
+| Custom hooks | state transitions and returned values |
+| Components (presentational) | behavior, not markup |
+| Container components | golden paths + error states |
 | Pages (E2E covered separately) | Smoke test per route minimum |
 
 ## Anti-Patterns
