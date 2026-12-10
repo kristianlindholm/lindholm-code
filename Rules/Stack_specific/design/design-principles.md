@@ -1,3 +1,11 @@
+---
+paths:
+  - "**/*.html"
+  - "**/*.css"
+  - "**/*.tsx"
+  - "**/*.jsx"
+  - "**/*.vue"
+---
 # Web Design Principles — Craft Floor
 
 > Framework-agnostic web design rule. Applies to every web frontend stack (React, Vue,
