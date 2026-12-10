@@ -41,42 +41,50 @@ ohpm update
 
 ### After Editing .ets/.ts Files
 
-Run hvigor build to check for ArkTS compilation errors:
+Run hvigor build to check for ArkTS compilation errors. Each hook in this file reads the edited
+path from `tool_input.file_path` in the JSON on its standard input and returns early for any other
+file; the matcher only selects tools by name:
 
 ```json
 {
-  "type": "PostToolUse",
-  "matcher": {
-    "tool": ["Edit", "Write"],
-    "filePath": ["**/*.ets", "**/*.ts"]
-  },
-  "hooks": [
-    {
-      "command": "hvigorw assembleHap -p product=default 2>&1 | tail -20",
-      "async": true,
-      "timeout": 60000
-    }
-  ]
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const f=(JSON.parse(d).tool_input||{}).file_path||'';if(!f.endsWith('.ets')&&!f.endsWith('.ts'))return;require('child_process').spawnSync('hvigorw assembleHap -p product=default 2>&1 | tail -20',{stdio:'inherit',shell:true})})\"",
+            "async": true,
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
 ### After Editing module.json5
 
-Validate permission and ability declarations:
+Validate permission and ability declarations. The reminder is returned as `additionalContext`,
+which is how a hook's text reaches Claude after an edit:
 
 ```json
 {
-  "type": "PostToolUse",
-  "matcher": {
-    "tool": "Edit",
-    "filePath": "**/module.json5"
-  },
-  "hooks": [
-    {
-      "command": "echo '[HarmonyOS] module.json5 modified - verify permissions and abilities'",
-      "async": false
-    }
-  ]
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const f=(JSON.parse(d).tool_input||{}).file_path||'';if(!f.endsWith('module.json5'))return;console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PostToolUse',additionalContext:'[HarmonyOS] module.json5 modified - verify permissions and abilities'}}))})\""
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
@@ -86,18 +94,21 @@ Reinstall dependencies:
 
 ```json
 {
-  "type": "PostToolUse",
-  "matcher": {
-    "tool": "Edit",
-    "filePath": "**/oh-package.json5"
-  },
-  "hooks": [
-    {
-      "command": "ohpm install 2>&1 | tail -10",
-      "async": true,
-      "timeout": 30000
-    }
-  ]
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const f=(JSON.parse(d).tool_input||{}).file_path||'';if(!f.endsWith('oh-package.json5'))return;require('child_process').spawnSync('ohpm install 2>&1 | tail -10',{stdio:'inherit',shell:true})})\"",
+            "async": true,
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 
@@ -109,16 +120,19 @@ Warn when code contains V1 state management decorators:
 
 ```json
 {
-  "type": "PreToolUse",
-  "matcher": {
-    "tool": ["Write", "Edit"],
-    "filePath": "**/*.ets"
-  },
-  "hooks": [
-    {
-      "command": "echo '[HarmonyOS] Reminder: Use @ComponentV2 / @Local / @Param - V1 decorators (@State, @Prop, @Link) are prohibited'"
-    }
-  ]
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const f=(JSON.parse(d).tool_input||{}).file_path||'';if(!f.endsWith('.ets'))return;console.log(JSON.stringify({hookSpecificOutput:{hookEventName:'PreToolUse',additionalContext:'[HarmonyOS] Reminder: Use @ComponentV2 / @Local / @Param - V1 decorators (@State, @Prop, @Link) are prohibited'}}))})\""
+          }
+        ]
+      }
+    ]
+  }
 }
 ```
 

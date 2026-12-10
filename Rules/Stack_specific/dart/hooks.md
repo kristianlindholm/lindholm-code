@@ -18,14 +18,20 @@ Configure in `~/.claude/settings.json`:
 
 ## Recommended Hook Configuration
 
+The hook reads the edited path from `tool_input.file_path` in the JSON on its standard input and
+skips anything that is not a `.dart` file; the matcher only selects tools by name:
+
 ```json
 {
   "hooks": {
     "PostToolUse": [
       {
-        "matcher": { "tool_name": "Edit", "file_paths": ["**/*.dart"] },
+        "matcher": "Write|Edit",
         "hooks": [
-          { "type": "command", "command": "dart format $CLAUDE_FILE_PATHS" }
+          {
+            "type": "command",
+            "command": "node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const f=(JSON.parse(d).tool_input||{}).file_path||'';if(!f.endsWith('.dart'))return;require('child_process').spawnSync('dart format '+JSON.stringify(f),{stdio:'inherit',shell:true})})\""
+          }
         ]
       }
     ]
