@@ -176,6 +176,9 @@ Define:
 - Tech stack with rationale for each choice
 - Architectural shape: how the system is structured at a high level
 - Key integration points: APIs, databases, authentication, external services
+- Tooling choices that attach infrastructure skills: database (and whether it has migrations),
+  ORM, cache, containers, deployment pipeline. Ask for any the user has not named; "none" is a
+  valid answer.
 
 For each significant decision, evaluate all three ADR criteria:
 1. Hard to reverse — the cost of changing course later is meaningful
@@ -272,7 +275,12 @@ do not have to ask again.
    | F# | `Stack_specific/fsharp/` | `fsharp-testing` | `fsharp-reviewer` |
    | HarmonyOS / ArkTS | `Stack_specific/arkts/` | _(none)_ | _(none)_ |
    | General web / frontend | `Stack_specific/web/` + `Stack_specific/design/` | `frontend-patterns`, `vite-patterns`, `e2e-testing` | `typescript-build-resolver` |
-   | PostgreSQL | _(none)_ | `postgres-patterns`, `database-migrations` | _(none)_ |
+
+   Tooling choices add skills the same way, whatever the language: PostgreSQL adds
+   `postgres-patterns` and `database-migrations`; any database with migrations adds
+   `database-migrations`; and Prisma, NestJS, Redis, Docker, a deploy pipeline and browser e2e
+   add `prisma-patterns`, `nestjs-patterns`, `redis-patterns`, `docker-patterns`,
+   `deployment-patterns` and `e2e-testing`.
 
 2. Copy each matched ruleset directory (the "Ruleset directory" column) from
    `<storeRoot>/Rules/`
