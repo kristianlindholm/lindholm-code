@@ -157,7 +157,7 @@ describe('Login flow', () => {
 
 ## Coverage
 
-Target ≥80% for services and pipes. Components: test behaviour, not implementation details.
+Coverage is not a target; use the report to find untested code where the global `testing.md` says tests go. Components: test behaviour, not implementation details.
 
 ## Skill Reference
 

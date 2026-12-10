@@ -35,7 +35,7 @@ sub-questions — Gate 1's interview is where the detail is drawn out.
 **Question 2 — prototype or product.** This answer changes which gates below run, so it comes
 before any of them. Only once Question 1 is answered, ask:
 
-> 1. Product — built to last: reviewed, tested to the coverage gate, on GitHub from the first commit
+> 1. Product — built to last: reviewed, tested where it matters, on GitHub from the first commit
 > 2. Prototype — a proof of concept, built fast to find out whether it works, and promoted to a
 >    product later if it earns it
 >
@@ -44,7 +44,7 @@ before any of them. Only once Question 1 is answered, ask:
 **Prototype mode relaxes engineering rigor, not product thinking.** The requirements interview, the
 design direction, the milestone plan, and the product map all still run — a prototype exists to
 find out whether this is the right product, so cutting the thinking defeats it. What the mode drops
-is the ceremony around the code: reviewer agents, the coverage gate, ADRs, version control, and the
+is the ceremony around the code: reviewer agents, test-first work, ADRs, version control, and the
 confirmation gate between milestones. Every gate below states what changes, and the mode is
 recorded at Gate 6.
 

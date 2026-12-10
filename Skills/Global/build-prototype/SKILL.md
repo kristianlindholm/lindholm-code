@@ -13,7 +13,7 @@ stopping, and records what it built so `promote-prototype` has a contract to pre
 **Prototype mode relaxes engineering rigor, not product thinking.** Requirements, the design
 direction, the milestone plan, and the product map were all settled in full at `new-project`.
 What this skill drops is the ceremony around the code: the confirmation gate between milestones,
-the coverage target, and the reviewer agents. Nothing here licenses building the wrong thing
+test-first work, and the reviewer agents. Nothing here licenses building the wrong thing
 quickly.
 
 This skill sequences the same pipeline as `implement-milestone` and points at the shared parts
@@ -61,7 +61,7 @@ For each milestone:
 - **Build** — write the code to the done-criteria. Product code, tests, and the manifest all live
   under `product/`.
 - **Tests** — at your judgment, case by case. Test the logic that is easy to get wrong; skip the
-  wiring. There is no coverage target and no test-first requirement. Judgment means an actual
+  wiring. There is no test-first requirement. Judgment means an actual
   decision per milestone and not a standing "skip" — a milestone containing a calculation, a
   parser, or a state machine gets a test.
 - **Build failures** — hand to the stack's `*-build-resolver`. Invoking this skill is the request
@@ -139,7 +139,7 @@ continued.
 ## Step 5 — Closing
 
 Report against the plan: which milestones were built, what `docs/FEATURES.md` now records, and
-anything left unfinished. State plainly what was not done — no reviews, no coverage target, no
+anything left unfinished. State plainly what was not done — no reviews, no test-first work, no
 version control — so the prototype's state is never overstated.
 
 Then run `/wrap-it-up`. A prototype is `gitBackend: none`, so it reconciles the documents and runs

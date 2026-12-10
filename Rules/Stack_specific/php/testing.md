@@ -21,7 +21,7 @@ vendor/bin/phpunit --coverage-text
 vendor/bin/pest --coverage
 ```
 
-Prefer **pcov** or **Xdebug** in CI, and keep coverage thresholds in CI rather than as tribal knowledge.
+Prefer **pcov** or **Xdebug** for reports. Coverage is not a target and gets no CI threshold; use the report to find untested code where the global `testing.md` says tests go.
 
 ## Test Organization
 

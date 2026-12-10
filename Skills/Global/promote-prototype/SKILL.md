@@ -149,7 +149,8 @@ For each milestone, run what prototype mode skipped:
 - **Review** — `code-reviewer` plus the stack's reviewer, and `security-reviewer` where the work
   hits one of `code-review.md`'s security triggers. Resolve every CRITICAL and HIGH; record any
   accepted MEDIUM or LOW.
-- **Tests** — backfill to the 80% coverage gate in `testing.md`. A confirmed bug finding gets a
+- **Tests** — backfill the places `testing.md` "Where tests go" names, with all three kinds of test
+  covered across the project. A confirmed bug finding gets a
   failing test first, through the `tdd` skill, so the fix is proven and cannot regress.
 - **ADRs** — a decision made during the build that meets `new-project`'s three criteria gets an ADR
   written now, in `docs/adr/`, numbered in sequence and in that skill's canonical format. Fill its
@@ -180,7 +181,7 @@ Mark each row as it merges by appending a parenthetical annotation to the status
 — `complete (hardened)`. Never replace the status token itself: `wrap-it-up` owns that column, reads
 the table's own vocabulary rather than a hardcoded word, and preserves parenthetical annotations.
 
-Done: every milestone has been reviewed, tested to the coverage gate, and re-verified against the
+Done: every milestone has been reviewed, tested where `testing.md` says tests go, and re-verified against the
 feature log, with each pass merged and pushed. A milestone with UI has had its built screens seen
 and checked against `docs/DESIGN.md` and both design rules, or is recorded as having no UI. Every
 build decision meeting the ADR criteria has an ADR and a row in `docs/adr/README.md`, or none arose

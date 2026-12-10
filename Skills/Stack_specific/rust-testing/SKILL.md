@@ -23,7 +23,7 @@ Comprehensive Rust testing patterns for writing reliable, maintainable tests fol
 4. **Run tests (RED)** — Verify the test fails with the expected error
 5. **Implement (GREEN)** — Write minimal code to pass
 6. **Refactor** — Improve while keeping tests green
-7. **Check coverage** — Use cargo-llvm-cov, target 80%+
+7. **Check coverage** — Use cargo-llvm-cov to find untested code where the global `testing.md` says tests go
 
 ## TDD Workflow for Rust
 
@@ -426,17 +426,12 @@ criterion_main!(benches);
 cargo llvm-cov                    # Summary
 cargo llvm-cov --html             # HTML report
 cargo llvm-cov --lcov > lcov.info # LCOV format for CI
-cargo llvm-cov --fail-under-lines 80  # Fail if below threshold
 ```
 
-### Coverage Targets
+### Using the Coverage Report
 
-| Code Type | Target |
-|-----------|--------|
-| Critical business logic | 100% |
-| Public API | 90%+ |
-| General code | 80%+ |
-| Generated / FFI bindings | Exclude |
+Coverage is not a target. Use the report to find untested code where the global `testing.md` says
+tests go. Exclude generated code and FFI bindings.
 
 ## Testing Commands
 
@@ -493,7 +488,7 @@ test:
     - uses: taiki-e/install-action@cargo-llvm-cov
 
     - name: Coverage
-      run: cargo llvm-cov --fail-under-lines 80
+      run: cargo llvm-cov --lcov --output-path lcov.info
 ```
 
 **Remember**: Tests are documentation. They show how your code is meant to be used. Write them clearly and keep them up to date.

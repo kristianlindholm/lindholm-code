@@ -120,6 +120,8 @@ Run the build, typecheck and test commands now, and read the output.
 
 Clearing the build is its own step, not a clause inside Step 5. Do not fold it back in: a dispatch asked for mid-cycle does not happen, and one you arrive at does.
 
+A test that was green before this task and is red now is triaged first, by `testing.md` "When an existing test fails". Never edit it to match the new code until its case is decided.
+
 If the resolver cannot fix it, stop and report.
 
 Done: the build, typecheck and test commands pass — confirmed by running them after any dispatch, not by an agent's report.

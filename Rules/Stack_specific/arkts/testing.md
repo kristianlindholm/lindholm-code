@@ -110,7 +110,7 @@ Follow the standard TDD cycle adapted for HarmonyOS:
 
 ## Test Coverage Requirements
 
-- Minimum 80% coverage for all critical application code (ViewModels, services, utilities)
+- Coverage is not a target; use the report to find untested critical code (ViewModels, services, utilities)
 - **Unit tests**: All utility functions, ViewModel logic, data models
 - **Integration tests**: API calls, database operations, cross-module interactions
 - **E2E / UI tests**: Critical user flows (login, navigation, data submission)

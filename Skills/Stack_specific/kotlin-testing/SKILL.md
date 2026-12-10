@@ -23,7 +23,7 @@ Comprehensive Kotlin testing patterns for writing reliable, maintainable tests f
 4. **Run tests (RED)** — Verify the test fails with the expected error
 5. **Implement code (GREEN)** — Write minimal code to pass the test
 6. **Refactor** — Improve the implementation while keeping tests green
-7. **Check coverage** — Run `./gradlew koverHtmlReport` and verify 80%+ coverage
+7. **Check coverage** — Run `./gradlew koverHtmlReport` and look for untested code where the global `testing.md` says tests go
 
 ## Examples
 
@@ -674,11 +674,6 @@ kover {
                 classes("*.generated.*", "*.config.*")
             }
         }
-        verify {
-            rule {
-                minBound(80) // Fail build below 80% coverage
-            }
-        }
     }
 }
 ```
@@ -689,9 +684,6 @@ kover {
 # Run tests with coverage
 ./gradlew koverHtmlReport
 
-# Verify coverage thresholds
-./gradlew koverVerify
-
 # XML report for CI
 ./gradlew koverXmlReport
 
@@ -701,14 +693,10 @@ kover {
 # Windows: start build/reports/kover/html/index.html
 ```
 
-#### Coverage Targets
+#### Using the Coverage Report
 
-| Code Type | Target |
-|-----------|--------|
-| Critical business logic | 100% |
-| Public APIs | 90%+ |
-| General code | 80%+ |
-| Generated / config code | Exclude |
+Coverage is not a target. Use the report to find untested code where the global `testing.md` says
+tests go. Generated and config code stay excluded.
 
 ### Ktor testApplication Testing
 
@@ -809,9 +797,6 @@ test:
 
     - name: Run tests with coverage
       run: ./gradlew test koverXmlReport
-
-    - name: Verify coverage
-      run: ./gradlew koverVerify
 
     - name: Upload coverage
       uses: codecov/codecov-action@v5

@@ -43,7 +43,7 @@ bundle exec rspec spec/models/user_spec.rb
 
 ## Coverage
 
-- Use SimpleCov when coverage is enforced; keep thresholds in CI and avoid gaming branch coverage with low-value tests.
+- Use SimpleCov for reports. Coverage is not a target and gets no CI threshold; use the report to find untested code where the global `testing.md` says tests go.
 - Add regression tests for bug fixes before changing production code.
 
 ## Reference

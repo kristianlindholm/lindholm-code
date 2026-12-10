@@ -539,14 +539,10 @@ go tool cover -func=coverage.out
 go test -race -coverprofile=coverage.out ./...
 ```
 
-### Coverage Targets
+### Using the Coverage Report
 
-| Code Type | Target |
-|-----------|--------|
-| Critical business logic | 100% |
-| Public APIs | 90%+ |
-| General code | 80%+ |
-| Generated code | Exclude |
+Coverage is not a target. Use the report to find untested code where the global `testing.md` says
+tests go. Exclude generated code from the report.
 
 ### Excluding Generated Code from Coverage
 

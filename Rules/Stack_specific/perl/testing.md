@@ -33,7 +33,7 @@ Always use `-l` to ensure `lib/` is on `@INC`.
 
 ## Coverage
 
-Use **Devel::Cover** — target 80%+:
+Use **Devel::Cover** to find untested code where the global `testing.md` says tests go. Coverage is not a target:
 
 ```bash
 cover -test

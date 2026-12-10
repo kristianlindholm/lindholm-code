@@ -25,7 +25,7 @@ The Feature Implementation Workflow describes the development pipeline: research
    - Write tests first (RED)
    - Implement to pass tests (GREEN)
    - Refactor (IMPROVE)
-   - Verify 80%+ coverage
+   - Put tests where `testing.md` "Where tests go" says
    - When a test fails unexpectedly, a build breaks, or behavior is wrong, use the `systematic-debugging` skill before attempting any fix — find the root cause first, do not patch the symptom
 
 3. **Code Review**

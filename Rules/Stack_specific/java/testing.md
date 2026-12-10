@@ -120,7 +120,7 @@ Use descriptive names with `@DisplayName`:
 
 ## Coverage
 
-- Target 80%+ line coverage
+- Coverage is not a target; use the report to find untested code where the global `testing.md` says tests go
 - Use JaCoCo for coverage reporting
 - Focus on service and domain logic — skip trivial getters/config classes
 

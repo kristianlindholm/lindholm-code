@@ -288,17 +288,19 @@ Decision boundary:
 - A component whose layout matters or that uses browser APIs not in JSDOM -> Playwright CT
 - A full user flow across multiple pages -> Playwright/Cypress E2E
 
-## Coverage Targets
+## What to Test per Layer
 
-| Layer | Target |
+Coverage is not a target; use the report to find untested code where the global `testing.md` says tests go.
+
+| Layer | What to test |
 |---|---|
-| Pure utilities | >=90% |
-| Custom hooks | >=85% |
-| Presentational components | >=80% — behavior, not lines |
-| Container components | >=70% — golden paths + error states |
+| Pure utilities | every computation and its edge cases |
+| Custom hooks | state transitions and returned values |
+| Presentational components | behavior, not markup |
+| Container components | golden paths + error states |
 | Pages | E2E covered separately; smoke test minimum |
 
-Configure via `vitest.config.ts` / `jest.config.js`:
+Configure the report via `vitest.config.ts` / `jest.config.js`, with no thresholds:
 
 ```ts
 // vitest.config.ts
@@ -306,12 +308,6 @@ test: {
   coverage: {
     provider: "v8",
     reporter: ["text", "html", "lcov"],
-    thresholds: {
-      lines: 80,
-      functions: 80,
-      branches: 70,
-      statements: 80,
-    },
   },
 }
 ```
