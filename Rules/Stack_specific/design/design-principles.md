@@ -88,6 +88,11 @@ Interaction decisions section below.
   for decoration.
 - **Common region for weak proximity.** When proximity alone is ambiguous, group with a card,
   border, or background — but avoid stacking border AND shadow unless depth is intentional.
+- **Borders never touch.** Two borders never sit side by side. Boxes drawn separately (buttons,
+  inputs, cards, panels) keep a gap from the spacing scale between them. A joined group, such as
+  a segmented control or pill toggle, is drawn as one control with one outer border. Check it on
+  the rendered page. Where the project has an end-to-end suite, add a test that measures the gaps
+  between sibling boxes on each screen.
 - **Figure/ground stays separable.** Content keeps sufficient contrast against its background
   in every state; text over imagery needs a scrim, shadow, or solid panel to stay legible.
 
@@ -276,7 +281,7 @@ design-step outputs, not review findings.
 | Level | Example | Action |
 |---|---|---|
 | HIGH | Missing empty/error/loading state; destructive action with no guard; placeholder-as-label; off-scale spacing throughout | Fix before merge |
-| MEDIUM | Body text below the contrast default with no `DESIGN.md` override; no visible focus style; weak hierarchy; inconsistent component states; too many type sizes | Fix when reasonable |
+| MEDIUM | Body text below the contrast default with no `DESIGN.md` override; no visible focus style; weak hierarchy; inconsistent component states; too many type sizes; borders touching | Fix when reasonable |
 | LOW | Minor rhythm or alignment polish | Note, optional |
 
 ## Related rules

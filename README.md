@@ -54,9 +54,9 @@ A second distinction governs *where* things are installed:
 
 | Layer | Global | Stack-specific |
 |-------|--------|----------------|
-| **Rules** | 10 rule files: coding style, testing, code review, security, git workflow, development workflow, agent orchestration, patterns, performance, hooks | Per-language rule sets for 21 stacks (TypeScript, Python, Go, Rust, Swift, Kotlin, and more), plus shared web design rules |
-| **Skills** | 16 skills: the project lifecycle (`new-project`, `implement-milestone`, `wrap-it-up`, ...), TDD, systematic debugging, security auditing, requirements interviewing, and more. User-facing skills are typed as `/<name>` — a skill registers its own slash entry, so there are no separate command files | 34 skills: language patterns and testing guides, framework deep-dives, and infrastructure skills (Docker, Postgres, Redis, deployment) |
-| **Agents** | 5 agents: planner, architect, code-reviewer, code-simplifier, security-reviewer | 25 agents: per-language reviewers and build-resolvers |
+| **Rules** | Coding style, testing, code review, security, git workflow, development workflow, agent orchestration, patterns, hooks | Per-language rule sets (TypeScript, Python, Go, Rust, Swift, Kotlin, and more), plus shared web design rules |
+| **Skills** | The project lifecycle (`new-project`, `implement-milestone`, `wrap-it-up`, ...), TDD, systematic debugging, security auditing, requirements interviewing, and more. User-facing skills are typed as `/<name>` — a skill registers its own slash entry, so there are no separate command files | Language patterns and testing guides, framework deep-dives, and infrastructure skills (Docker, Postgres, Redis, deployment) |
+| **Agents** | Planner, architect, code-reviewer, code-simplifier, security-reviewer | Per-language reviewers and build-resolvers |
 | **CLAUDE.md** | The shipped global developer-preferences file that wires it all together | — |
 
 ## How the pieces work together
