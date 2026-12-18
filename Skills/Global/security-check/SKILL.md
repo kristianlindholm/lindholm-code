@@ -76,6 +76,6 @@ End with a summary: total findings by severity, and whether implementation may c
 
 ## Closing the Final gate
 
-If `docs/PROGRESS.md` carries a Final gate checkbox, every milestone is complete, and this audit finished with no unresolved CRITICAL finding, tick it: change `- [ ]` to `- [x]`, leaving the line otherwise unchanged.
+If `docs/PROGRESS.md`'s Final gate carries the security-audit checkbox, every milestone is complete, its quality-review box (where present) is ticked, and this audit finished with no unresolved CRITICAL finding, tick it: change `- [ ]` to `- [x]`, leaving the line otherwise unchanged.
 
 Leave it unticked while any CRITICAL finding stands, and say so plainly. Do not tick it for an interim audit run mid-plan — the gate records that the finished build was audited, not that this skill was run at some point.

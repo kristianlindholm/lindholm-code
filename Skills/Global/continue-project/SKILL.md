@@ -84,7 +84,7 @@ Then read `mode` from `.claude/wrap-it-up.json` and the Delivery Milestones tabl
 
 - **Prototype (`"mode": "prototype"`) with every milestone complete:** classify as awaiting-promotion. Do not surface the Final gate — it belongs to the end of promotion's hardening stage, not to the prototype.
 - **Prototype with milestones still pending:** the build is unfinished. Neither the Final gate nor promotion is due.
-- Every milestone complete and the Final gate unticked (`- [ ]`): the delivery plan is finished and the one remaining item is the codebase-wide security audit. Classify the project as awaiting-final-gate.
+- Every milestone complete and a Final gate box unticked (`- [ ]`): the delivery plan is finished and what remains is the codebase-wide review, then the security audit. Classify the project as awaiting-final-gate.
 - Every milestone complete and no Final gate section present (a project predating it): classify it the same way, and offer to add the section to docs/PROGRESS.md.
 - Milestones still pending: the Final gate is not yet due. Do not surface it.
 
@@ -139,7 +139,7 @@ Clean state: print the current milestone and what is next. Recommend `/implement
 
 Clean state, prototype: print how much of the plan is built and what remains. Recommend `/build-prototype`, which runs the remaining milestones back to back. Note once that the project has no version control, so the working tree is its only copy.
 
-Awaiting-final-gate: report that every milestone is complete and the one item left is the codebase-wide security audit. Recommend `/security-check`. Do not recommend `/implement-milestone` — no milestone remains to run, and the audit is not one.
+Awaiting-final-gate: report that every milestone is complete and name the first unticked Final gate box. Recommend `/review-project` while the review box is unticked, otherwise `/security-check`. Do not recommend `/implement-milestone` — no milestone remains to run, and neither gate is one.
 
 Awaiting-promotion: report that the prototype is complete and ask whether to promote it. Promotion publishes it to GitHub behind a blocking pre-commit gate, then hardens it milestone by milestone; until it runs, the project has no version control and nothing has been reviewed. Recommend `/promote-prototype`. Do not recommend `/security-check` — the codebase-wide audit is the last step of promotion, not a step that precedes it.
 

@@ -261,7 +261,7 @@ For each, name the surface that owns the fact and can settle it:
 |-------|----------------|
 | the suite is green | a fresh run of the test command — this wrap's verification gate |
 | parked or open task state | `docs/CHECKLIST.md` |
-| the codebase-wide security audit | the "Final gate" checkbox in this same file |
+| the codebase-wide review and security audit | the "Final gate" checkboxes in this same file |
 | a milestone's status | the Delivery Milestones table |
 | the branch was pushed | the remote ref (see "After a push runs — verify it landed") |
 | a measured figure (timing, size, throughput) | the wrap it was measured at, carried in the text |
@@ -619,8 +619,9 @@ in git, since docs/PROGRESS.md is tracked. This invariant is the acceptance chec
 2. **Delivery Milestones** → every finished row shrinks to name, status token and date (not in
    prototype mode; see "Files In Scope"). Its scope, done-criteria and prose
    annotation move verbatim to that milestone's archive section.
-3. **Final gate** → the checkbox and at most one status line. Notes about what a milestone adds to
-   the audit go to that milestone's review log in the archive.
+3. **Final gate** → the checkboxes and at most one status line. Untick any ticked box while a
+   milestone is not complete, and report it. Notes about what a milestone adds to the review or
+   audit go to that milestone's review log in the archive.
 4. **"What works right now"** → describes what the product does by pointing at the PRD, which owns
    it. It keeps only what no test settles: hand checks still owed, and how the build was verified.
 5. **Housekeeping merge log** → append the merge-record prose to the archive, not the warm doc.
@@ -661,9 +662,9 @@ older `PROGRESS.md` moves everything these items name, in one pass.
 is name, status token and date only — the rest is in the archive>
 
 ## Final gate
-<the codebase-wide security-audit checkbox and at most one status line — never removed.
-wrap-it-up does not tick it and does not trigger it: `continue-project` surfaces it once every
-milestone is complete, and `/security-check` ticks it>
+<the codebase-wide review and security-audit checkboxes, in that order, and at most one status
+line — never removed. wrap-it-up does not tick or trigger them: `continue-project` surfaces them
+once every milestone is complete, and `/review-project` and `/security-check` each tick their own>
 
 ## Where we are
 <current milestone only — prior milestones roll to docs/PROGRESS-ARCHIVE.md>
