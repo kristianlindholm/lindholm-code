@@ -383,19 +383,21 @@ Create docs/PROGRESS.md with this structure:
 
 ## Final gate
 
-- [ ] Full codebase security audit — run `/security-check` once every milestone above is complete.
+- [ ] Full codebase quality review — run `/review-project` once every milestone above is complete.
+- [ ] Full codebase security audit — run `/security-check` once the review above is ticked.
 ```
 
 One row per milestone. wrap-it-up fills in all other docs/PROGRESS.md sections on the first wrap,
 and shrinks each finished row to its name, status and date, moving the rest to the archive.
 
 The Final gate is deliberately not a milestone. It produces no code, `/implement-milestone`
-never runs it, and `wrap-it-up` never triggers it. Each milestone already gets a diff-scoped
-security review at its own review step; this is the single codebase-wide audit, run once at the
-end so the assembled whole is checked and not only each part in isolation. `continue-project`
-surfaces it at the start of a session once every milestone is complete, and `/security-check`
-ticks the box when the audit passes. It stays a checkbox so there is never any ambiguity about
-whether it was done.
+never runs it, and `wrap-it-up` never triggers it. Each milestone already gets diff-scoped
+reviews at its own review step; these are the single codebase-wide review and audit, run once at
+the end so the assembled whole is checked and not only each part in isolation. The review runs
+first because its fixes change code the audit must see. `continue-project` surfaces each box in
+order once every milestone is complete, and each skill ticks its own box when it passes. A box
+stays ticked only while every milestone is complete: adding a milestone unticks both. They stay
+checkboxes so there is never any ambiguity about whether they were done.
 
 **Prototype:** unchanged, at full granularity. Do not coarsen the plan to save time. These rows are
 what `build-prototype` runs through back to back, and what `promote-prototype` later hardens one at

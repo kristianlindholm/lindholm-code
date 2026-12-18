@@ -123,6 +123,9 @@ file.
 When every agreed area is done, finish the report file: set status to `Complete`, and summarise
 the areas covered, verified changes, deferred risks, and scope that was not verified.
 
+If `docs/PROGRESS.md`'s Final gate carries the quality-review box, every milestone is complete, and
+no CRITICAL finding is open, tick it, as `security-check` ticks its own.
+
 Recommend `/security-check` for the security audit this review left out. Committing the report and
 the fixes is separate work; do it only if asked.
 

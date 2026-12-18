@@ -190,9 +190,9 @@ and that is stated.
 
 ### Step 8 — The final gate
 
-Once every milestone is hardened, run `/security-check` — the codebase-wide audit that the Final
-gate section of `docs/PROGRESS.md` has been holding open since the project was created. Tick the
-box when it passes.
+Once every milestone is hardened, run `/review-project`, then `/security-check` — the codebase-wide
+review and audit that the Final gate section of `docs/PROGRESS.md` has been holding open since the
+project was created. Each ticks its own box when it passes.
 
-Done: the codebase-wide audit has passed and the Final gate checkbox is ticked. The project is a
+Done: the codebase-wide review and audit have passed and both Final gate boxes are ticked. The project is a
 product, with nothing outstanding from its life as a prototype.
