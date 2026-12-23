@@ -125,6 +125,6 @@ src/
 └── iosTest/kotlin/        # iOS-specific tests
 ```
 
-Minimum test coverage: ViewModel + UseCase for every feature.
+Feature logic lives in the ViewModel and UseCase, so that is where its tests go.
 
 See skill: kotlin-testing for Kotlin testing patterns.

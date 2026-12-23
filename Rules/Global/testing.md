@@ -7,6 +7,8 @@ people act on, code that changes or stores data (saving, loading, converting old
 export), and code that decides what is allowed. Code whose failure anyone would spot at a glance,
 such as layout or wording, needs few tests or none.
 
+A confirmed bug always gets a failing test first, wherever it is: it already went unnoticed once.
+
 Coverage figures are not a target. A line that ran is not a line that was checked. Use a coverage
 report only to find code in the places above that no test reaches.
 

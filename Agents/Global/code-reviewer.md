@@ -224,7 +224,7 @@ const result = await db.query(query, [userId]);
 - **Missing error handling** — Unhandled promise rejections, empty catch blocks
 - **Mutation patterns** — Prefer immutable operations (spread, map, filter)
 - **console.log statements** — Remove debug logging before merge
-- **Missing tests** — New code paths without test coverage
+- **Missing tests** — New code paths without a test where `testing.md` "Where tests go" puts one
 - **Dead code** — Commented-out code, unused imports, unreachable branches
 - **Comments that do not belong** — On added or changed lines only, flag any comment that is not
   a purpose header or a guard (see the project's `coding-style.md`, "Comments"). Search the diff's

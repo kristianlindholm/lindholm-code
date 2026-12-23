@@ -9,7 +9,7 @@ Comprehensive testing strategies for Perl applications using Test2::V0, Test::Mo
 
 ## When to Activate
 
-- Writing new Perl code (follow TDD: red, green, refactor)
+- Writing new Perl code (test-first where a test belongs: red, green, refactor)
 - Designing test suites for Perl modules or applications
 - Reviewing Perl test coverage
 - Setting up Perl testing infrastructure
@@ -18,7 +18,7 @@ Comprehensive testing strategies for Perl applications using Test2::V0, Test::Mo
 
 ## TDD Workflow
 
-Always follow the RED-GREEN-REFACTOR cycle.
+Where the global `testing.md` "Where tests go" puts a test, follow the RED-GREEN-REFACTOR cycle.
 
 ```perl
 # Step 1: RED — Write a failing test
