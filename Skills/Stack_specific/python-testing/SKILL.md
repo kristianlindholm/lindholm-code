@@ -9,7 +9,7 @@ Comprehensive testing strategies for Python applications using pytest, TDD metho
 
 ## When to Activate
 
-- Writing new Python code (follow TDD: red, green, refactor)
+- Writing new Python code (test-first where a test belongs: red, green, refactor)
 - Designing test suites for Python projects
 - Reviewing Python test coverage
 - Setting up testing infrastructure
@@ -18,7 +18,7 @@ Comprehensive testing strategies for Python applications using pytest, TDD metho
 
 ### Test-Driven Development (TDD)
 
-Always follow the TDD cycle:
+Where the global `testing.md` "Where tests go" puts a test, follow the TDD cycle:
 
 1. **RED**: Write a failing test for the desired behavior
 2. **GREEN**: Write minimal code to make the test pass

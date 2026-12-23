@@ -44,6 +44,8 @@ RIGHT (vertical):
 
 ### 1. Planning
 
+**When a calling skill has already agreed the scope with the user**, the parts it marked test-first, or the bug, are the behaviors to test. Do not ask again, and skip any reading it has already done. Then go to Step 2.
+
 When exploring the codebase, read project context so that test names and interface vocabulary match the project's domain language: `CLAUDE.md`, the testing rows of its `## Rules` index (`docs/rules/testing.md` and the stack's `testing.md`), and the ADRs that bind the area under test. Select those from `docs/adr/README.md` by its `Binds` column — **do not read every ADR**, which in a mature project means hundreds of kilobytes and is why this instruction used to go unfollowed. Respect the ADRs covering the area you are touching.
 
 Before writing any code:
@@ -93,12 +95,11 @@ Rules:
 
 ### 4. Refactor
 
-After all tests pass, look for [refactor candidates](refactoring.md):
+After all tests pass, check the code this cycle touched against the [refactor candidates](refactoring.md). If none applies, say so and move on: that is a normal result.
 
 - [ ] Extract duplication
 - [ ] Deepen modules (move complexity behind simple interfaces)
 - [ ] Apply SOLID principles where natural
-- [ ] Consider what new code reveals about existing code
 - [ ] Run tests after each refactor step
 
 **Never refactor while RED.** Get to GREEN first.

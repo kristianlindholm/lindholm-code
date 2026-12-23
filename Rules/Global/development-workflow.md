@@ -9,9 +9,9 @@ The pipeline before git: research, plan, test first, review, then commit per
    `gh search code`), the library's own docs, and the package registries before writing anything
    new. Prefer a proven library or approach over net-new code when it meets the requirement.
 1. **Plan first**: for complex work use the **planner** agent. Identify dependencies and risks.
-2. **Test first**: use the `tdd` skill. Put tests where `testing.md` "Where tests go" says. When a
-   test fails unexpectedly, a build breaks, or behaviour is wrong, use the `systematic-debugging`
-   skill before any fix.
+2. **Test first, where a test belongs**: decide by `testing.md` "Where tests go" whether the change
+   needs a test. Where it does, write it first with the `tdd` skill. When a test fails unexpectedly,
+   a build breaks, or behaviour is wrong, use the `systematic-debugging` skill before any fix.
 3. **Review**: use the **code-reviewer** agent after writing code, per [code-review.md](code-review.md).
 4. **Commit**: conventional commits, per [git-workflow.md](git-workflow.md).
 

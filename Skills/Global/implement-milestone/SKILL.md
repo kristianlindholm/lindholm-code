@@ -26,7 +26,7 @@ Done: you can state the milestone's scope, its done-criteria, and the parts of t
 
 Map every part of the milestone's scope to an approach. This gate decides the rest of the run:
 
-- **Test-first (`tdd` skill)** — applies wherever the milestone adds or changes behavior. Skip only where there is nothing to assert: docs, config, scaffolding, throwaway spikes.
+- **Test-first (`tdd` skill)** — applies only where `testing.md` "Where tests go" puts a test, decided per part.
 - **Design (`frontend-design` skill)** — applies *only* where the milestone adds or changes user-facing UI. When it does, the project's `docs/DESIGN.md` is the binding constraint; screens are derived from it, not reinvented. If `docs/DESIGN.md` is absent (Gate 3 was deferred, or an older project), create it first — run `frontend-design` to a signed-off styleboard and `docs/DESIGN.md` before building any UI (see `new-project` Gate 3). **Explicit skip:** a milestone with no user-facing UI — backend, API, domain logic, data, infrastructure — runs no design step, no sign-off, and no design review. It proceeds exactly as it would without this skill, with zero design overhead.
 - **Reviewer agents** — the general `code-reviewer`, plus the stack's reviewer for each language touched (`go-reviewer`, `react-reviewer`, ...).
 - **`security-reviewer`** — only when the work hits one of `code-review.md`'s security triggers (auth, user input, data access, secrets, crypto).

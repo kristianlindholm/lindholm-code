@@ -138,7 +138,7 @@ flowchart LR
 Key behaviors this enforces:
 
 - **Research before writing.** Search for existing implementations and battle-tested libraries before writing net-new code.
-- **Tests first, always.** The `tdd` skill enforces write-the-failing-test-first; the `systematic-debugging` skill forbids patching symptoms before the root cause is found.
+- **Tests first, where a test belongs.** Where `testing.md` puts a test, the `tdd` skill enforces write-the-failing-test-first; the `systematic-debugging` skill forbids patching symptoms before the root cause is found.
 - **Review is not optional.** Milestone code is always reviewed; security-sensitive code triggers the security reviewer. Findings are verified against the codebase before being implemented — the framework explicitly bans performative agreement with reviewers.
 - **Evidence before claims.** Nothing is declared "done", "passing", or "fixed" until the proving command has been run fresh and its output read.
 - **A sparring partner, not a yes-man.** The global preferences instruct Claude to challenge weak assumptions and push back with technical reasoning, prioritizing truth over agreement.

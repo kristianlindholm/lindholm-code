@@ -77,7 +77,7 @@ Done: every target the entry carries is confirmed not-yet-met and stated in fina
 
 Map the task to an approach, the same gate `implement-milestone` uses, sized for one task:
 
-- **Test-first (`tdd` skill)** — applies wherever the task adds or changes behavior. Skip only where there is nothing to assert: docs, config, a trivial rename.
+- **Test-first (`tdd` skill)** — applies only where `testing.md` "Where tests go" puts a test, decided per part.
 - **Reviewer agents** — the general `code-reviewer`, plus the stack's reviewer for each language touched (`go-reviewer`, `react-reviewer`, ...).
 - **`security-reviewer`** — only when the work hits one of `code-review.md`'s security triggers (auth, user input, data access, secrets, crypto).
 - **Build-resolver** — the stack's `*-build-resolver` for each language touched, for Step 6. Name it here even though it may not be needed, so Step 6 has a list rather than a search. Not every language has one and not every project provisions one: if `.claude/agents/` holds no resolver for this stack, record that here and Step 6 clears the build without a dispatch.
@@ -88,7 +88,7 @@ Map the task to an approach, the same gate `implement-milestone` uses, sized for
 
 **Do not list, glob or search `docs/rules/`, `docs/architecture/` or `docs/adr/`.** The index is how you find these files; sweeping the directories reads all of them and turns selection into something you describe afterwards rather than decide first. A file not in the index is not yours to open; one the index names that does not exist is reported and carried on without. Where an older ADR index gives only a number, opening `docs/adr/<NNNN>-*.md` by that number is allowed — the slug cannot be derived from the title.
 
-Done: the task is mapped to test-first or direct implementation, the agents that will run — and at which stage — are named, the UI question is answered yes or no with its surfaces named on yes, any hard-to-reverse decision the entry surfaced has an ADR or none arose and that is stated — the negative recorded for the same reason `implement-milestone` Step 4 records it, so the question was asked rather than merely unanswered — and **the selected list was written before anything was opened, what you opened matches it exactly, no rules directory was swept, and you can name what you deliberately skipped.**
+Done: every part of the task is mapped to test-first or direct implementation, the agents that will run — and at which stage — are named, the UI question is answered yes or no with its surfaces named on yes, any hard-to-reverse decision the entry surfaced has an ADR or none arose and that is stated — the negative recorded for the same reason `implement-milestone` Step 4 records it, so the question was asked rather than merely unanswered — and **the selected list was written before anything was opened, what you opened matches it exactly, no rules directory was swept, and you can name what you deliberately skipped.**
 
 ## Step 4 — Research before building
 
