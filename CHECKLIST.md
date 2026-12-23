@@ -272,3 +272,34 @@ Decide the intent: either those two artifacts should point at the diff-scoped
 `security-reviewer` agent instead (most likely correct — they describe per-route and per-endpoint
 concerns, not whole-codebase audits), or the skill's guard is wrong. Fixing item 1 removes the
 mechanism but not the contradictory instructions.
+
+---
+
+## 4. Visual overview of the whole setup — OPEN
+
+Kind: documentation. Not an installation blocker for `MIGRATION.md`. Found 2026-12-23.
+
+Build a single self-contained HTML file that maps the store visually: when and how each skill,
+agent and rule is used, and how they connect.
+
+What it must show:
+
+- The project lifecycle as the spine: `new-project`, `continue-project`, `implement-milestone`,
+  `implement-task`, `wrap-it-up`, the Final gate (`review-project`, `security-check`), and the
+  prototype path (`build-prototype`, `promote-prototype`).
+- For each lifecycle skill: which skills it runs (`tdd`, `systematic-debugging`,
+  `frontend-design`, ...), which agents it dispatches and at which step, and which rules govern
+  that step.
+- How each artifact is started: typed by the user only (`disable-model-invocation: true`), fired
+  by Claude from context, or dispatched by another skill.
+- Global versus `Stack_specific`, and where each is installed.
+- Rules loaded every session versus rules a skill selects through the `## Rules` index.
+
+Done when:
+
+- Every skill, agent and rule outside `Archive/` appears, checked against the folders rather than
+  a hand-kept list.
+- Every edge drawn (skill runs skill, skill dispatches agent, step reads rule) is traced to the
+  line in the artifact that says so.
+- Where it lives in the store is decided and recorded (it is not an artifact type, so it must not
+  land in `Agents/`, `Rules/` or `Skills/`).
